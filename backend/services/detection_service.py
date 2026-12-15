@@ -14,7 +14,36 @@ logger = logging.getLogger(__name__)
 model_lock = Lock()
 
 
-def detect_with_model(image: Image.Image, threshold: float) -> list[Detection]:
+def normalize_code(code: str) -> str:
+    return code if "." in code else code.replace("-", ".", 1)
+
+
+def detect_with_vtsr(image: Image.Image, threshold: float) -> list[Detection]:
+    from ai.inference import get_detector, vnts_labels
+    from yolo import model_ready
+
+    if not model_ready():
+        return []
+    try:
+        with model_lock:
+            model = get_detector()
+        results = model.detect(image, threshold)
+        labels = vnts_labels()
+    except Exception:
+        logger.exception("VTSR fallback inference failed")
+        return []
+
+    detections = []
+    for result in results:
+        code = normalize_code(result.code)
+        if code in labels:
+            detections.append(Detection(code=code, name=labels[code],
+                                        score=result.score, box=result.box))
+    return detections
+
+
+def detect_with_model(image: Image.Image, threshold: float, *,
+                      allow_vtsr_fallback: bool = False) -> list[Detection]:
     try:
         # Keep the model dependencies optional when the backend runs in mock mode.
         from ai.inference import get_detector
@@ -28,16 +57,19 @@ def detect_with_model(image: Image.Image, threshold: float) -> list[Detection]:
             "code": "model_unavailable",
             "message": "Không chạy được mô hình. Kiểm tra trọng số và thư viện suy luận trên máy chủ.",
         }) from error
+
+    if not results and allow_vtsr_fallback and settings.model_path is not None:
+        return detect_with_vtsr(image, threshold)
     return [
-        Detection(code=result.code if "." in result.code else result.code.replace("-", ".", 1),
+        Detection(code=normalize_code(result.code),
                   name=result.name, score=result.score, box=result.box)
         for result in results
     ]
 
 
-def detect_pixels(image, threshold):
+def detect_pixels(image, threshold, *, allow_vtsr_fallback: bool = False):
     if settings.detection_mode == "model":
-        return detect_with_model(image, threshold)
+        return detect_with_model(image, threshold, allow_vtsr_fallback=allow_vtsr_fallback)
     if threshold > 0.95:
         return []
     left, top = image.width // 4, image.height // 4
