@@ -1,0 +1,412 @@
+{
+  "source": "maitam/vietnamese-traffic-signs",
+  "source_version": 8,
+  "seed": 42,
+  "target_ratios": {
+    "train": 0.7,
+    "val": 0.2,
+    "test": 0.1
+  },
+  "changes": [
+    {
+      "file": "0217.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "49 0.972917 0.404630 0.054167 0.105556",
+      "after": "49 0.972916750 0.404630000 0.054166500 0.105556000"
+    },
+    {
+      "file": "0248.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "49 0.992188 0.345370 0.053125 0.101852",
+      "after": "49 0.982812750 0.345370000 0.034374500 0.101852000"
+    },
+    {
+      "file": "0346.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "7 0.964063 0.341667 0.071875 0.290741",
+      "after": "7 0.964062750 0.341667000 0.071874500 0.290741000"
+    },
+    {
+      "file": "0360.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "6 0.966667 0.507407 0.066667 0.111111",
+      "after": "6 0.966666750 0.507407000 0.066666500 0.111111000"
+    },
+    {
+      "file": "0757.txt",
+      "line": 10,
+      "action": "clip_box",
+      "before": "43 0.979167 0.452778 0.041667 0.098148",
+      "after": "43 0.979166750 0.452778000 0.041666500 0.098148000"
+    },
+    {
+      "file": "0809.txt",
+      "line": 7,
+      "action": "clip_box",
+      "before": "24 0.970313 0.750926 0.059375 0.105556",
+      "after": "24 0.970312750 0.750926000 0.059374500 0.105556000"
+    },
+    {
+      "file": "0814.txt",
+      "line": 4,
+      "action": "clip_box",
+      "before": "16 0.985938 0.975000 0.028125 0.046296",
+      "after": "16 0.985937750 0.975000000 0.028124500 0.046296000"
+    },
+    {
+      "file": "0838.txt",
+      "line": 2,
+      "action": "clip_box",
+      "before": "32 0.941667 0.377778 0.116667 0.225926",
+      "after": "32 0.941666750 0.377778000 0.116666500 0.225926000"
+    },
+    {
+      "file": "0884.txt",
+      "line": 2,
+      "action": "manual_label_edit",
+      "before": "41 0.101562 0.574074 0.023958 0.040741",
+      "after": "0 0.101562 0.574074 0.023958 0.040741",
+      "reason": "Bi?n tam gi?c d?nh cho ng??i ?i b?, ??i chi?u v?i khung li?n tr??c v? sau."
+    },
+    {
+      "file": "1500.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "32 0.964063 0.292593 0.071875 0.144444",
+      "after": "32 0.964062750 0.292593000 0.071874500 0.144444000"
+    },
+    {
+      "file": "1536.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "41 0.951042 0.183333 0.097917 0.248148",
+      "after": "41 0.951041750 0.183333000 0.097916500 0.248148000"
+    },
+    {
+      "file": "1618.txt",
+      "line": 3,
+      "action": "clip_box",
+      "before": "37 0.429167 0.879630 0.143750 0.240741",
+      "after": "37 0.429167000 0.879629750 0.143750000 0.240740500"
+    },
+    {
+      "file": "1619.txt",
+      "line": 3,
+      "action": "clip_box",
+      "before": "37 0.487500 0.868519 0.160417 0.262963",
+      "after": "37 0.487500000 0.868518750 0.160417000 0.262962500"
+    },
+    {
+      "file": "1692.txt",
+      "line": 5,
+      "action": "clip_box",
+      "before": "20 0.985417 0.492593 0.029167 0.062963",
+      "after": "20 0.985416750 0.492593000 0.029166500 0.062963000"
+    },
+    {
+      "file": "1766.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "5 0.938542 0.360185 0.122917 0.246296",
+      "after": "5 0.938541750 0.360185000 0.122916500 0.246296000"
+    },
+    {
+      "file": "1925.txt",
+      "line": 2,
+      "action": "manual_label_edit",
+      "before": "39 0.379127 0.031017 0.037741 0.061587",
+      "after": "40 0.379127 0.031017 0.037741 0.061587",
+      "reason": "Bi?n ph?a tr?i ghi 80 km/h."
+    },
+    {
+      "file": "1929.txt",
+      "line": 3,
+      "action": "manual_label_edit",
+      "before": "39 0.400373 0.031431 0.03965 0.060907",
+      "after": "40 0.400373 0.031431 0.03965 0.060907",
+      "reason": "Bi?n ph?a tr?i ghi 80 km/h."
+    },
+    {
+      "file": "1931.txt",
+      "line": 1,
+      "action": "manual_label_edit",
+      "before": "39 0.381732 0.034974 0.041431 0.068634",
+      "after": "40 0.381732 0.034974 0.041431 0.068634",
+      "reason": "Bi?n ph?a tr?i ghi 80 km/h."
+    },
+    {
+      "file": "2141.txt",
+      "line": 3,
+      "action": "clip_box",
+      "before": "5 0.979688 0.093519 0.040625 0.105556",
+      "after": "5 0.979687750 0.093519000 0.040624500 0.105556000"
+    },
+    {
+      "file": "2368.txt",
+      "line": 2,
+      "action": "manual_label_edit",
+      "before": "41 0.499463 0.148167 0.032344 0.057247",
+      "after": "39 0.499463 0.148167 0.032344 0.057247",
+      "reason": "Bi?n ph?a ph?i ghi 60 km/h."
+    },
+    {
+      "file": "2368.txt",
+      "line": 3,
+      "action": "manual_label_edit",
+      "before": null,
+      "after": "40 0.465625000 0.147222222 0.031250000 0.057407407",
+      "reason": "B? sung bi?n 80 km/h ph?a tr?i."
+    },
+    {
+      "file": "2368.txt",
+      "line": 4,
+      "action": "manual_label_edit",
+      "before": null,
+      "after": "12 0.856250000 0.308333333 0.139583333 0.150000000",
+      "reason": "B? sung bi?n g?p l?n b?n ph?i."
+    },
+    {
+      "file": "2369.txt",
+      "line": 2,
+      "action": "manual_label_edit",
+      "before": "41 0.499973 0.171511 0.032331 0.057084",
+      "after": "39 0.499973 0.171511 0.032331 0.057084",
+      "reason": "Bi?n ph?a ph?i ghi 60 km/h."
+    },
+    {
+      "file": "2369.txt",
+      "line": 3,
+      "action": "manual_label_edit",
+      "before": null,
+      "after": "40 0.467187500 0.172222222 0.032291667 0.059259259",
+      "reason": "B? sung bi?n 80 km/h ph?a tr?i."
+    },
+    {
+      "file": "2369.txt",
+      "line": 4,
+      "action": "manual_label_edit",
+      "before": null,
+      "after": "12 0.867708333 0.334259259 0.147916667 0.153703704",
+      "reason": "B? sung bi?n g?p l?n b?n ph?i."
+    },
+    {
+      "file": "2412.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "10 0.971615 0.297222 0.056771 0.116667",
+      "after": "10 0.971614750 0.297222000 0.056770500 0.116667000"
+    },
+    {
+      "file": "2470.txt",
+      "line": 2,
+      "action": "clip_box",
+      "before": "45 0.977865 0.399074 0.044271 0.109259",
+      "after": "45 0.977864750 0.399074000 0.044270500 0.109259000"
+    },
+    {
+      "file": "2489.txt",
+      "line": 3,
+      "action": "clip_box",
+      "before": "12 0.926042 0.085648 0.147917 0.169444",
+      "after": "12 0.926041750 0.085648000 0.147916500 0.169444000"
+    },
+    {
+      "file": "2490.txt",
+      "line": 3,
+      "action": "clip_box",
+      "before": "12 0.930469 0.086111 0.139063 0.17037",
+      "after": "12 0.930468750 0.086111000 0.139062500 0.170370000"
+    },
+    {
+      "file": "2491.txt",
+      "line": 7,
+      "action": "clip_box",
+      "before": "12 0.939063 0.075 0.121875 0.148148",
+      "after": "12 0.939062750 0.075000000 0.121874500 0.148148000"
+    },
+    {
+      "file": "2498.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "10 0.991667 0.43287 0.016667 0.112037",
+      "after": "10 0.991666750 0.432870000 0.016666500 0.112037000"
+    },
+    {
+      "file": "2499.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "10 0.992188 0.425463 0.015625 0.112037",
+      "after": "10 0.992187750 0.425463000 0.015624500 0.112037000"
+    },
+    {
+      "file": "2591.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "10 0.98724 0.425926 0.025521 0.074074",
+      "after": "10 0.987239750 0.425926000 0.025520500 0.074074000"
+    },
+    {
+      "file": "2592.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "10 0.985938 0.386111 0.028125 0.077778",
+      "after": "10 0.985937750 0.386111000 0.028124500 0.077778000"
+    },
+    {
+      "file": "2704.txt",
+      "line": 4,
+      "action": "clip_box",
+      "before": "46 0.982292 0.188426 0.035417 0.086111",
+      "after": "46 0.982291750 0.188426000 0.035416500 0.086111000"
+    },
+    {
+      "file": "2788.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "13 0.966667 0.388426 0.066667 0.117593",
+      "after": "13 0.966666750 0.388426000 0.066666500 0.117593000"
+    },
+    {
+      "file": "2833.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "50 0.957292 0.162500 0.085417 0.167593",
+      "after": "50 0.957291750 0.162500000 0.085416500 0.167593000"
+    },
+    {
+      "file": "3046.txt",
+      "line": 2,
+      "action": "manual_label_edit",
+      "before": "41 0.70645 0.411185 0.039036 0.069353",
+      "after": "38 0.70645 0.411185 0.039036 0.069353",
+      "reason": "Bi?n ph?a tr?i ghi 50 km/h."
+    },
+    {
+      "file": "3046.txt",
+      "line": 3,
+      "action": "manual_label_edit",
+      "before": null,
+      "after": "38 0.746614583 0.413425926 0.034895833 0.060185185",
+      "reason": "B? sung bi?n 50 km/h ph?a ph?i."
+    },
+    {
+      "file": "3046.txt",
+      "line": 4,
+      "action": "manual_label_edit",
+      "before": null,
+      "after": "12 0.727343750 0.522222222 0.080729167 0.157407407",
+      "reason": "B? sung ph?n ch? d?n l?n b?n d??i hai bi?n t?c ??."
+    },
+    {
+      "file": "3147.txt",
+      "line": 2,
+      "action": "clip_box",
+      "before": "14 0.979688 0.203704 0.040625 0.098148",
+      "after": "14 0.979687750 0.203704000 0.040624500 0.098148000"
+    },
+    {
+      "file": "3166.txt",
+      "line": 1,
+      "action": "clip_box",
+      "before": "45 0.959115 0.108333 0.081771 0.214815",
+      "after": "45 0.959114750 0.108333000 0.081770500 0.214815000"
+    },
+    {
+      "file": "2182.jpg",
+      "action": "near_duplicate",
+      "kept": "2181.jpg",
+      "annotations_agree": true
+    },
+    {
+      "file": "2360.jpg",
+      "action": "near_duplicate",
+      "kept": "2361.jpg",
+      "annotations_agree": true
+    },
+    {
+      "file": "2349.jpg",
+      "action": "near_duplicate",
+      "kept": "2348.jpg",
+      "annotations_agree": true
+    },
+    {
+      "file": "1454.jpg",
+      "action": "near_duplicate",
+      "kept": "1456.jpg",
+      "annotations_agree": true
+    },
+    {
+      "file": "1433.jpg",
+      "action": "near_duplicate",
+      "kept": "1429.jpg",
+      "annotations_agree": true
+    },
+    {
+      "file": "2619.jpg",
+      "action": "near_duplicate",
+      "kept": "2618.jpg",
+      "annotations_agree": true
+    },
+    {
+      "file": "1663.jpg",
+      "action": "near_duplicate",
+      "kept": "1662.jpg",
+      "annotations_agree": true
+    },
+    {
+      "file": "0064.jpg",
+      "action": "near_duplicate",
+      "kept": "0065.jpg",
+      "annotations_agree": true
+    },
+    {
+      "file": "2093.jpg",
+      "action": "near_duplicate",
+      "kept": "2091.jpg",
+      "annotations_agree": true
+    },
+    {
+      "file": "1972.jpg",
+      "action": "near_duplicate",
+      "kept": "1973.jpg",
+      "annotations_agree": true
+    },
+    {
+      "file": "2018.jpg",
+      "action": "near_duplicate",
+      "kept": "2019.jpg",
+      "annotations_agree": true
+    }
+  ],
+  "counts": {
+    "source_images": 3216,
+    "source_label_files": 3216,
+    "source_label_rows": 8334,
+    "images_without_selected_classes": 419,
+    "clipped_boxes": 29,
+    "manual_label_edits": 13,
+    "near_duplicate": 11,
+    "retained_images": 2786,
+    "retained_boxes": 6524,
+    "groups": 126
+  },
+  "largest_group": 230,
+  "splits": {
+    "train": {
+      "images": 1948,
+      "missing_classes": []
+    },
+    "val": {
+      "images": 559,
+      "missing_classes": []
+    },
+    "test": {
+      "images": 279,
+      "missing_classes": []
+    }
+  }
+}
