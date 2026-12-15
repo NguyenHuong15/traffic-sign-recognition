@@ -1,0 +1,5 @@
+ultralytics>=8.4,<9
+onnx>=1.16
+onnxruntime>=1.20
+Pillow>=11
+PyYAML>=6.0.2

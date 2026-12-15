@@ -1,0 +1,14 @@
+[
+  {
+    "run": "vnts-tuned",
+    "epoch": 4,
+    "val_mAP50": 0.28353,
+    "val_mAP50-95": 0.16036
+  },
+  {
+    "run": "vnts-baseline",
+    "epoch": 3,
+    "val_mAP50": 0.15966,
+    "val_mAP50-95": 0.09186
+  }
+]

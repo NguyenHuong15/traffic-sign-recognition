@@ -1,0 +1,13 @@
+{
+  "dataset": "VNTS v8",
+  "artifacts": {
+    "best.onnx": {
+      "sha256": "1d9f0272fcae4167f0d6d6637e88811cab1f342e529a02675b0237edcac8d12d",
+      "bytes": 12641950
+    },
+    "best.pt": {
+      "sha256": "abf4a5f0c8fdf8643350230d853e7c89a5e0a38785c36b5a3fb8bb1cc8adf897",
+      "bytes": 6466218
+    }
+  }
+}
