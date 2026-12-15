@@ -24,7 +24,7 @@ services:
       BACKEND_JWT_SECRET: "${BACKEND_JWT_SECRET:?Set BACKEND_JWT_SECRET in .env}"
       BACKEND_ADMIN_EMAIL: "${BACKEND_ADMIN_EMAIL:-}"
       BACKEND_ADMIN_PASSWORD: "${BACKEND_ADMIN_PASSWORD:-}"
-      BACKEND_MODEL_PATH: "${BACKEND_MODEL_PATH:-ai/models/best.onnx}"
+      BACKEND_MODEL_PATH: "${BACKEND_MODEL_PATH:-ai/weights/vnts-v2.onnx}"
     volumes:
       - ./ai/models:/app/ai/models:ro
       - ./models:/app/models:ro
