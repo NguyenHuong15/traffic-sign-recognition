@@ -1,0 +1,38 @@
+services:
+  database:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: traffic_ai
+      MYSQL_USER: traffic
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}"
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci]
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" -D \"$$MYSQL_DATABASE\" -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    depends_on:
+      database: { condition: service_healthy }
+    environment:
+      BACKEND_DETECTION_MODE: "${BACKEND_DETECTION_MODE:-model}"
+      BACKEND_DATABASE_URL: "mysql+pymysql://traffic:${MYSQL_PASSWORD}@database:3306/traffic_ai?charset=utf8mb4"
+      BACKEND_JWT_SECRET: "${BACKEND_JWT_SECRET:?Set BACKEND_JWT_SECRET in .env}"
+      BACKEND_ADMIN_EMAIL: "${BACKEND_ADMIN_EMAIL:-}"
+      BACKEND_ADMIN_PASSWORD: "${BACKEND_ADMIN_PASSWORD:-}"
+      BACKEND_MODEL_PATH: "${BACKEND_MODEL_PATH:-ai/models/best.onnx}"
+    volumes:
+      - ./ai/models:/app/ai/models:ro
+      - ./models:/app/models:ro
+      - app_data:/app/var
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    depends_on: [backend]
+    ports: ["127.0.0.1:8080:80"]
+volumes:
+  mysql_data:
+  app_data:
