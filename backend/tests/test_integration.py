@@ -1,6 +1,8 @@
 from io import BytesIO
+from pathlib import Path
 from time import monotonic, sleep
 import subprocess
+from types import SimpleNamespace
 
 import imageio_ffmpeg
 from PIL import Image
@@ -33,7 +35,6 @@ def test_image_detection_and_upload(client):
 
 
 def test_catalog_code_for_speed_variants(client, monkeypatch):
-    from types import SimpleNamespace
     from ai import inference
     from backend.services.detection_service import detect_with_model
     from detector import Detection
@@ -43,6 +44,45 @@ def test_catalog_code_for_speed_variants(client, monkeypatch):
     monkeypatch.setattr(inference, "get_detector", lambda _path: SimpleNamespace(detect=lambda *_: sample))
     with Image.new("RGB", (80, 60)) as image:
         assert [item.code for item in detect_with_model(image, .25)] == ["P.127-40", "P.102"]
+
+
+def test_image_fallback_keeps_score_and_catalog_class(client, monkeypatch):
+    import yolo
+    from ai import inference
+    from backend.core.config import settings
+    from detector import Detection
+
+    monkeypatch.setattr(settings, "detection_mode", "model")
+    monkeypatch.setattr(settings, "model_path", Path("primary.onnx"))
+    monkeypatch.setattr(yolo, "model_ready", lambda: True)
+    fallback = [
+        Detection("P-102", "P-102", .846, (10, 10, 30, 30)),
+        Detection("P-127", "Tốc độ tối đa cho phép", .99, (40, 10, 60, 30)),
+    ]
+    primary = []
+
+    def detector_for(path=None):
+        results = primary if path else fallback
+        return SimpleNamespace(detect=lambda _image, threshold: [
+            item for item in results if item.score >= threshold
+        ])
+
+    monkeypatch.setattr(inference, "get_detector", detector_for)
+    files = {"file": ("road.jfif", photo(), "image/jpeg")}
+
+    response = client.post("/api/detect/image?threshold=.25", files=files)
+    assert response.status_code == 200
+    result, = response.json()["detections"]
+    assert (result["code"], result["name"], result["score"], result["class_id"]) == (
+        "P.102", "Cấm đi ngược chiều", .846, 0,
+    )
+
+    strict = client.post("/api/v1/detect?threshold=.95", files=files)
+    assert strict.status_code == 200 and strict.json()["detections"] == []
+
+    primary.append(Detection("P.127-40", "40 km/h", .80, (40, 10, 60, 30)))
+    response = client.post("/api/detect/image?threshold=.25", files=files)
+    assert [item["code"] for item in response.json()["detections"]] == ["P.127-40"]
 
 
 def test_profile_password_and_permissions(client, account):

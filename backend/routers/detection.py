@@ -53,7 +53,7 @@ def process(file, db, user, threshold, annotated):
         detections = detect_pixels(image, threshold)
     else:
         with pixels:
-            detections = detect_pixels(pixels, threshold)
+            detections = detect_pixels(pixels, threshold, allow_vtsr_fallback=True)
             if annotated:
                 from detector import Detection as LocalDetection, draw_detections
 
