@@ -1,0 +1,5 @@
+# Website Traffic AI
+
+Chạy `npm ci` rồi `npm run dev` từ thư mục này. Vite chuyển tiếp HTTP và WebSocket dưới `/api` sang FastAPI tại cổng 8000. Đặt `TRAFFIC_BACKEND` nếu máy chủ chạy cổng khác. Bản phát hành dùng Nginx chuyển tiếp cùng origin.
+
+`npm test` kiểm thử hiển thị khung theo tỷ lệ, thao tác kéo thả và kết quả rỗng. `npm run build` tạo bản phân phối. Camera yêu cầu localhost hoặc HTTPS cùng quyền của trình duyệt. [Hướng dẫn người dùng](../docs/user-guide.md)
