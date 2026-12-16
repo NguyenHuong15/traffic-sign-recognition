@@ -1,0 +1,16 @@
+.git
+.env
+**/__pycache__
+**/.pytest_cache
+frontend/node_modules
+frontend/dist
+var
+ai/raw
+ai/datasets/images
+ai/datasets/labels
+ai/runs
+ai/models
+models
+*.pt
+docs
+25_nhiem_vu_github

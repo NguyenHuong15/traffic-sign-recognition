@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Traffic AI datasets and runtime
+.venv/
+/models/
+ai/raw/
+ai/datasets/labels/*.cache
+ai/runs/
+ai/models/
+ai/datasets/images/
+ai/datasets/labels/
+ai/results/*/val_batch*.jpg
+*.pt
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/

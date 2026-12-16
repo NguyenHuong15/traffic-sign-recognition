@@ -1,0 +1,11 @@
+{
+  "checkpoint": "best.onnx",
+  "provider": "CPUExecutionProvider",
+  "system": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "images": 30,
+  "p50_ms": 22.117600001365645,
+  "mean_ms": 22.66823000002963,
+  "fps": 44.114604448547276,
+  "includes": "letterbox, ONNX inference and NMS, excludes disk decoding"
+}

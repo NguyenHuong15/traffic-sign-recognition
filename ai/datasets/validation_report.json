@@ -1,0 +1,25 @@
+{
+  "valid": true,
+  "splits": {
+    "train": {
+      "images": 1948,
+      "labels": 1948,
+      "boxes": 4366,
+      "missing_classes": []
+    },
+    "val": {
+      "images": 559,
+      "labels": 559,
+      "boxes": 1428,
+      "missing_classes": []
+    },
+    "test": {
+      "images": 279,
+      "labels": 279,
+      "boxes": 730,
+      "missing_classes": []
+    }
+  },
+  "error_count": 0,
+  "errors": []
+}

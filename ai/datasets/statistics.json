@@ -1,0 +1,531 @@
+{
+  "total": {
+    "images": 2786,
+    "boxes": 6524
+  },
+  "splits": {
+    "train": {
+      "images": 1948,
+      "boxes": 4366,
+      "image_percentage": 69.92
+    },
+    "val": {
+      "images": 559,
+      "boxes": 1428,
+      "image_percentage": 20.06
+    },
+    "test": {
+      "images": 279,
+      "boxes": 730,
+      "image_percentage": 10.01
+    }
+  },
+  "classes": [
+    {
+      "class_id": 0,
+      "code": "P.102",
+      "yolo_name": "P.102",
+      "name_vi": "Cấm đi ngược chiều",
+      "train": {
+        "images": 350,
+        "boxes": 353
+      },
+      "val": {
+        "images": 71,
+        "boxes": 71
+      },
+      "test": {
+        "images": 45,
+        "boxes": 45
+      },
+      "total": {
+        "images": 466,
+        "boxes": 469
+      }
+    },
+    {
+      "class_id": 1,
+      "code": "P.106a",
+      "yolo_name": "P.106a",
+      "name_vi": "Cấm xe ô tô tải",
+      "train": {
+        "images": 33,
+        "boxes": 71
+      },
+      "val": {
+        "images": 11,
+        "boxes": 11
+      },
+      "test": {
+        "images": 3,
+        "boxes": 3
+      },
+      "total": {
+        "images": 47,
+        "boxes": 85
+      }
+    },
+    {
+      "class_id": 2,
+      "code": "P.107",
+      "yolo_name": "P.107",
+      "name_vi": "Cấm xe ô tô khách và xe ô tô tải",
+      "train": {
+        "images": 98,
+        "boxes": 118
+      },
+      "val": {
+        "images": 55,
+        "boxes": 95
+      },
+      "test": {
+        "images": 1,
+        "boxes": 1
+      },
+      "total": {
+        "images": 154,
+        "boxes": 214
+      }
+    },
+    {
+      "class_id": 3,
+      "code": "P.123a",
+      "yolo_name": "P.123a",
+      "name_vi": "Cấm rẽ trái",
+      "train": {
+        "images": 160,
+        "boxes": 160
+      },
+      "val": {
+        "images": 43,
+        "boxes": 43
+      },
+      "test": {
+        "images": 42,
+        "boxes": 42
+      },
+      "total": {
+        "images": 245,
+        "boxes": 245
+      }
+    },
+    {
+      "class_id": 4,
+      "code": "P.123b",
+      "yolo_name": "P.123b",
+      "name_vi": "Cấm rẽ phải",
+      "train": {
+        "images": 133,
+        "boxes": 133
+      },
+      "val": {
+        "images": 38,
+        "boxes": 38
+      },
+      "test": {
+        "images": 14,
+        "boxes": 14
+      },
+      "total": {
+        "images": 185,
+        "boxes": 185
+      }
+    },
+    {
+      "class_id": 5,
+      "code": "P.124a",
+      "yolo_name": "P.124a",
+      "name_vi": "Cấm quay đầu xe",
+      "train": {
+        "images": 77,
+        "boxes": 77
+      },
+      "val": {
+        "images": 18,
+        "boxes": 18
+      },
+      "test": {
+        "images": 10,
+        "boxes": 10
+      },
+      "total": {
+        "images": 105,
+        "boxes": 105
+      }
+    },
+    {
+      "class_id": 6,
+      "code": "P.127",
+      "yolo_name": "P.127-40",
+      "name_vi": "Tốc độ tối đa cho phép 40 km/h",
+      "train": {
+        "images": 153,
+        "boxes": 153
+      },
+      "val": {
+        "images": 78,
+        "boxes": 78
+      },
+      "test": {
+        "images": 40,
+        "boxes": 40
+      },
+      "total": {
+        "images": 271,
+        "boxes": 271
+      }
+    },
+    {
+      "class_id": 7,
+      "code": "P.127",
+      "yolo_name": "P.127-50",
+      "name_vi": "Tốc độ tối đa cho phép 50 km/h",
+      "train": {
+        "images": 49,
+        "boxes": 91
+      },
+      "val": {
+        "images": 36,
+        "boxes": 70
+      },
+      "test": {
+        "images": 30,
+        "boxes": 30
+      },
+      "total": {
+        "images": 115,
+        "boxes": 191
+      }
+    },
+    {
+      "class_id": 8,
+      "code": "P.127",
+      "yolo_name": "P.127-60",
+      "name_vi": "Tốc độ tối đa cho phép 60 km/h",
+      "train": {
+        "images": 213,
+        "boxes": 279
+      },
+      "val": {
+        "images": 89,
+        "boxes": 125
+      },
+      "test": {
+        "images": 39,
+        "boxes": 51
+      },
+      "total": {
+        "images": 341,
+        "boxes": 455
+      }
+    },
+    {
+      "class_id": 9,
+      "code": "P.127",
+      "yolo_name": "P.127-80",
+      "name_vi": "Tốc độ tối đa cho phép 80 km/h",
+      "train": {
+        "images": 123,
+        "boxes": 123
+      },
+      "val": {
+        "images": 56,
+        "boxes": 56
+      },
+      "test": {
+        "images": 33,
+        "boxes": 33
+      },
+      "total": {
+        "images": 212,
+        "boxes": 212
+      }
+    },
+    {
+      "class_id": 10,
+      "code": "P.130",
+      "yolo_name": "P.130",
+      "name_vi": "Cấm dừng xe và đỗ xe",
+      "train": {
+        "images": 676,
+        "boxes": 679
+      },
+      "val": {
+        "images": 227,
+        "boxes": 265
+      },
+      "test": {
+        "images": 121,
+        "boxes": 121
+      },
+      "total": {
+        "images": 1024,
+        "boxes": 1065
+      }
+    },
+    {
+      "class_id": 11,
+      "code": "P.131a",
+      "yolo_name": "P.131a",
+      "name_vi": "Cấm đỗ xe",
+      "train": {
+        "images": 297,
+        "boxes": 309
+      },
+      "val": {
+        "images": 61,
+        "boxes": 61
+      },
+      "test": {
+        "images": 62,
+        "boxes": 62
+      },
+      "total": {
+        "images": 420,
+        "boxes": 432
+      }
+    },
+    {
+      "class_id": 12,
+      "code": "W.201a",
+      "yolo_name": "W.201a",
+      "name_vi": "Chỗ ngoặt nguy hiểm vòng bên trái",
+      "train": {
+        "images": 137,
+        "boxes": 156
+      },
+      "val": {
+        "images": 20,
+        "boxes": 20
+      },
+      "test": {
+        "images": 6,
+        "boxes": 6
+      },
+      "total": {
+        "images": 163,
+        "boxes": 182
+      }
+    },
+    {
+      "class_id": 13,
+      "code": "W.201b",
+      "yolo_name": "W.201b",
+      "name_vi": "Chỗ ngoặt nguy hiểm vòng bên phải",
+      "train": {
+        "images": 55,
+        "boxes": 55
+      },
+      "val": {
+        "images": 42,
+        "boxes": 58
+      },
+      "test": {
+        "images": 8,
+        "boxes": 8
+      },
+      "total": {
+        "images": 105,
+        "boxes": 121
+      }
+    },
+    {
+      "class_id": 14,
+      "code": "W.207",
+      "yolo_name": "W.207",
+      "name_vi": "Giao nhau với đường không ưu tiên",
+      "train": {
+        "images": 196,
+        "boxes": 196
+      },
+      "val": {
+        "images": 45,
+        "boxes": 45
+      },
+      "test": {
+        "images": 15,
+        "boxes": 15
+      },
+      "total": {
+        "images": 256,
+        "boxes": 256
+      }
+    },
+    {
+      "class_id": 15,
+      "code": "W.221b",
+      "yolo_name": "W.221b",
+      "name_vi": "Đường có gồ giảm tốc",
+      "train": {
+        "images": 64,
+        "boxes": 103
+      },
+      "val": {
+        "images": 17,
+        "boxes": 17
+      },
+      "test": {
+        "images": 11,
+        "boxes": 11
+      },
+      "total": {
+        "images": 92,
+        "boxes": 131
+      }
+    },
+    {
+      "class_id": 16,
+      "code": "W.224",
+      "yolo_name": "W.224",
+      "name_vi": "Đường người đi bộ cắt ngang",
+      "train": {
+        "images": 239,
+        "boxes": 239
+      },
+      "val": {
+        "images": 47,
+        "boxes": 47
+      },
+      "test": {
+        "images": 27,
+        "boxes": 27
+      },
+      "total": {
+        "images": 313,
+        "boxes": 313
+      }
+    },
+    {
+      "class_id": 17,
+      "code": "W.245a",
+      "yolo_name": "W.245a",
+      "name_vi": "Đi chậm",
+      "train": {
+        "images": 281,
+        "boxes": 282
+      },
+      "val": {
+        "images": 50,
+        "boxes": 50
+      },
+      "test": {
+        "images": 39,
+        "boxes": 39
+      },
+      "total": {
+        "images": 370,
+        "boxes": 371
+      }
+    },
+    {
+      "class_id": 18,
+      "code": "W.246a",
+      "yolo_name": "W.246a",
+      "name_vi": "Chú ý chướng ngại vật – vòng tránh ra hai bên",
+      "train": {
+        "images": 65,
+        "boxes": 65
+      },
+      "val": {
+        "images": 14,
+        "boxes": 14
+      },
+      "test": {
+        "images": 1,
+        "boxes": 1
+      },
+      "total": {
+        "images": 80,
+        "boxes": 80
+      }
+    },
+    {
+      "class_id": 19,
+      "code": "R.302a",
+      "yolo_name": "R.302a",
+      "name_vi": "Hướng phải đi vòng chướng ngại vật về bên phải",
+      "train": {
+        "images": 336,
+        "boxes": 336
+      },
+      "val": {
+        "images": 72,
+        "boxes": 72
+      },
+      "test": {
+        "images": 45,
+        "boxes": 45
+      },
+      "total": {
+        "images": 453,
+        "boxes": 453
+      }
+    },
+    {
+      "class_id": 20,
+      "code": "R.415a",
+      "yolo_name": "R.415a",
+      "name_vi": "Biển gộp làn đường theo phương tiện",
+      "train": {
+        "images": 160,
+        "boxes": 161
+      },
+      "val": {
+        "images": 98,
+        "boxes": 98
+      },
+      "test": {
+        "images": 22,
+        "boxes": 22
+      },
+      "total": {
+        "images": 280,
+        "boxes": 281
+      }
+    },
+    {
+      "class_id": 21,
+      "code": "I.407a",
+      "yolo_name": "I.407a",
+      "name_vi": "Đường một chiều",
+      "train": {
+        "images": 105,
+        "boxes": 110
+      },
+      "val": {
+        "images": 34,
+        "boxes": 34
+      },
+      "test": {
+        "images": 51,
+        "boxes": 51
+      },
+      "total": {
+        "images": 190,
+        "boxes": 195
+      }
+    },
+    {
+      "class_id": 22,
+      "code": "I.434a",
+      "yolo_name": "I.434a",
+      "name_vi": "Bến xe buýt",
+      "train": {
+        "images": 117,
+        "boxes": 117
+      },
+      "val": {
+        "images": 42,
+        "boxes": 42
+      },
+      "test": {
+        "images": 53,
+        "boxes": 53
+      },
+      "total": {
+        "images": 212,
+        "boxes": 212
+      }
+    }
+  ]
+}
