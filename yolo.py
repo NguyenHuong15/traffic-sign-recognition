@@ -38,8 +38,26 @@ class YoloDetector:
         self.codes = [str(names[index]) for index in range(len(names))]
         self.labels = json.loads(labels.read_text(encoding="utf-8")) if isinstance(labels, Path) else labels
 
-    def detect(self, image: Image.Image, threshold: float) -> list[Detection]:
-        ratio = min(self.input_size / image.width, self.input_size / image.height)
+    def detect_still_image(self, image: Image.Image, threshold: float) -> list[Detection]:
+        detections = self.detect(image, threshold)
+        large_area = image.width * image.height * .055
+
+        def is_closeup(detection):
+            left, top, right, bottom = detection.box
+            return (right - left) * (bottom - top) >= large_area
+
+        if any(is_closeup(item) for item in detections):
+            return detections
+
+        # A sign in a close-up can be much larger than signs in the road-scene training images.
+        for input_scale in (.5, .3):
+            detections.extend(item for item in self.detect(image, threshold, input_scale=input_scale)
+                              if is_closeup(item))
+        return suppress_overlaps(detections, .45)
+
+    def detect(self, image: Image.Image, threshold: float, *,
+               input_scale: float = 1.0) -> list[Detection]:
+        ratio = input_scale * min(self.input_size / image.width, self.input_size / image.height)
         width = max(1, round(image.width * ratio))
         height = max(1, round(image.height * ratio))
         offset_x, offset_y = (self.input_size - width) // 2, (self.input_size - height) // 2

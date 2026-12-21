@@ -60,12 +60,16 @@ def test_image_fallback_keeps_score_and_catalog_class(client, monkeypatch):
         Detection("P-127", "Tốc độ tối đa cho phép", .99, (40, 10, 60, 30)),
     ]
     primary = []
+    fallback_scales = []
 
     def detector_for(path=None):
-        results = primary if path else fallback
-        return SimpleNamespace(detect=lambda _image, threshold: [
-            item for item in results if item.score >= threshold
-        ])
+        def detect(_image, threshold, *, input_scale=1.0):
+            if not path:
+                fallback_scales.append(input_scale)
+            results = primary if path else fallback
+            return [item for item in results if item.score >= threshold]
+
+        return SimpleNamespace(detect=detect)
 
     monkeypatch.setattr(inference, "get_detector", detector_for)
     files = {"file": ("road.jfif", photo(), "image/jpeg")}
@@ -76,13 +80,37 @@ def test_image_fallback_keeps_score_and_catalog_class(client, monkeypatch):
     assert (result["code"], result["name"], result["score"], result["class_id"]) == (
         "P.102", "Cấm đi ngược chiều", .846, 0,
     )
+    assert fallback_scales == [1.0]
 
     strict = client.post("/api/v1/detect?threshold=.95", files=files)
     assert strict.status_code == 200 and strict.json()["detections"] == []
+    assert fallback_scales == [1.0, 1.0, .4]
 
     primary.append(Detection("P.127-40", "40 km/h", .80, (40, 10, 60, 30)))
+    fallback.append(Detection("P-130", "P-130", .72, (40, 10, 61, 31)))
+    fallback.append(Detection("W-224", "W-224", .42, (10, 38, 30, 57)))
     response = client.post("/api/detect/image?threshold=.25", files=files)
-    assert [item["code"] for item in response.json()["detections"]] == ["P.127-40"]
+    assert [item["code"] for item in response.json()["detections"]] == ["P.102", "P.127-40"]
+    assert fallback_scales == [1.0, 1.0, .4, 1.0]
+
+
+def test_still_image_detector_finds_large_sign_alongside_small_sign(monkeypatch):
+    from detector import Detection
+    from yolo import YoloDetector
+
+    detector = YoloDetector.__new__(YoloDetector)
+    small_sign = Detection("P.102", "Cấm đi ngược chiều", .8, (5, 25, 15, 35))
+    bus_stop = Detection("I.434a", "Bến xe buýt", .91, (25, 10, 65, 60))
+    duplicate = Detection("I.434a", "Bến xe buýt", .75, (23, 11, 66, 59))
+    scaled_noise = Detection("P.130", "Nhiễu", .98, (80, 70, 90, 80))
+    passes = {
+        1.0: [small_sign],
+        .5: [duplicate, scaled_noise],
+        .3: [bus_stop],
+    }
+    monkeypatch.setattr(detector, "detect", lambda _image, _threshold, *, input_scale=1.0: passes[input_scale])
+    with Image.new("RGB", (100, 100)) as image:
+        assert detector.detect_still_image(image, .25) == [bus_stop, small_sign]
 
 
 def test_profile_password_and_permissions(client, account):

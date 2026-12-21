@@ -9,7 +9,7 @@ Cần Python 3.11 trở lên và Node.js 22 hoặc 24. Từ thư mục dự án,
 ```powershell
 python -m pip install -r backend/requirements.txt -r requirements.txt onnxruntime
 $env:BACKEND_DETECTION_MODE = 'model'
-$env:BACKEND_MODEL_PATH = 'ai/models/best.onnx'
+$env:BACKEND_MODEL_PATH = 'ai/weights/vnts-v2.onnx'
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --ws-max-size 1048576
 ```
 
@@ -23,7 +23,7 @@ npm run dev
 
 Mở [website](http://127.0.0.1:5173) hoặc [Swagger](http://127.0.0.1:8000/docs). Mặc định bản chạy trực tiếp lưu ở SQLite. Docker Compose chạy MySQL và mở cùng một địa chỉ cho frontend, HTTP và WebSocket. [Cách triển khai và khởi tạo Admin](docs/deployment.md)
 
-Nếu thiếu trọng số của dự án, dùng [hướng dẫn AI](ai/README.md) để tái tạo. Có thể chạy `python download_model.py` và bỏ biến `BACKEND_MODEL_PATH` để thử riêng với VTSR pretrained. Chế độ `mock` dành cho kiểm thử hợp đồng.
+Bản chạy mặc định dùng mô hình VNTS 512 px trong `ai/weights/`. Có thể chạy `python download_model.py` để bổ sung VTSR cho các ảnh mà mô hình chính bỏ sót. Xem hướng dẫn tái huấn luyện và kết quả so sánh trong [tài liệu AI](ai/README.md). Chế độ `mock` dùng trong kiểm thử hợp đồng API.
 
 ## Tài liệu
 
