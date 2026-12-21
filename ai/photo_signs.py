@@ -178,6 +178,10 @@ def digit_references():
         with Image.open(CATALOG_ART / f"P.127-{speed}.webp") as sign:
             for digit, glyph in zip(str(speed), digit_components(sign), strict=True):
                 references[digit].append(digit_vector(glyph[-1]))
+    # The numeral 1 on the official 10 t sign differs from fonts on some systems.
+    with Image.open(REFERENCE_DIR / "P.115.png") as sign:
+        one = number_components(sign)[0][-1]
+        references["1"].append(digit_vector(one))
     for digit, vectors in references.items():
         for size in (42, 54):
             with Image.new("L", (80, 80)) as blank:

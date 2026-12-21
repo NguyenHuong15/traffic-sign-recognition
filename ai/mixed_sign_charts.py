@@ -109,7 +109,7 @@ def candidate_regions(image: Image.Image):
     sx, sy = image.width / width, image.height / height
     return [((round(left * sx), round(top * sy), round(right * sx), round(bottom * sy)), family)
             for (left, top, right, bottom), family in sorted(unique, key=lambda item: item[0][1])
-            if family != "prohibition" or bottom - top >= .56 * typical_height]
+            if family != "prohibition" or bottom - top >= .60 * typical_height]
 
 
 def same_region(first: Box, second: Box) -> bool:

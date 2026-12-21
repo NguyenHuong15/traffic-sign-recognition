@@ -81,7 +81,7 @@ Các lỗi đầu vào dùng chung cấu trúc `{"error":{"code":"missing_file",
 Docker cấu hình mô hình chính VNTS v2 và chạy trên CPU qua ONNX Runtime. Ảnh tĩnh có thể dùng thêm VTSR nếu trọng số đã được tải vào `models/`. Khi chạy backend trực tiếp ở chế độ `model` và bỏ trống `BACKEND_MODEL_PATH`, backend dùng riêng VTSR. [Nguồn mô hình VTSR](https://huggingface.co/liamxdev/vtsr)
 
 ```powershell
-python -m pip install -r requirements.txt -r backend/requirements.txt onnxruntime
+python -m pip install -r requirements.txt -r backend/requirements.txt
 python app.py --download-model
 $env:BACKEND_DETECTION_MODE = 'model'
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000

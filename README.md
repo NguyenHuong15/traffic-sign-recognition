@@ -9,7 +9,7 @@ Website nhận diện biển báo Việt Nam từ ảnh, video và camera. Ngư�
 Cần Python 3.11 trở lên và Node.js 22 hoặc 24. Từ thư mục dự án, chạy backend trong PowerShell.
 
 ```powershell
-python -m pip install -r backend/requirements.txt -r requirements.txt onnxruntime
+python -m pip install -r backend/requirements.txt -r requirements.txt
 $env:BACKEND_DETECTION_MODE = 'model'
 $env:BACKEND_MODEL_PATH = 'ai/weights/vnts-31-yolo11m.onnx'
 $env:BACKEND_IMAGE_MODEL_PATH = 'ai/weights/vnts-v2.onnx'
