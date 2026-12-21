@@ -458,9 +458,53 @@ video[hidden] { display: none; }
 .range strong { color: var(--accent); font-family: var(--mono); }
 .range input { grid-column: 1 / -1; width: 100%; }
 .results-panel .actions { margin-top: 14px; }
-.result-summary { margin-bottom: 13px; color: var(--muted); font-size: 14px; }
 .results-panel > .feedback.muted { align-content: center; justify-content: center; min-height: 155px; text-align: center; }
 .results-panel video + .btn { margin-bottom: 13px; }
+.image-upload .drop {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: start;
+  column-gap: 14px;
+  row-gap: 3px;
+  min-height: 0;
+  padding: 15px;
+  text-align: left;
+}
+.image-upload .drop-icon { grid-area: 1 / 1 / span 2; }
+.image-upload .drop strong { grid-area: 1 / 2; }
+.image-upload .drop .muted { grid-area: 2 / 2; }
+.image-upload .drop .btn { grid-area: 1 / 3 / span 2; margin: 0; }
+.image-result-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.image-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.image-comparison figcaption { margin-bottom: 8px; color: var(--ink); font-weight: 750; text-align: center; }
+.image-comparison .media { overflow: hidden; margin: 0; border-radius: 9px; background: var(--input); }
+.comparison-placeholder {
+  display: grid;
+  min-height: 150px;
+  place-items: center;
+  padding: 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 9px;
+  color: var(--muted);
+  text-align: center;
+}
+.comparison-output .boxes { container-type: inline-size; }
+.comparison-output .bbox-label {
+  top: 0;
+  transform: translateY(-100%);
+  min-width: 0;
+  max-width: calc(var(--label-space) * 1cqw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 750 clamp(9px, 2.4cqw, 12px)/1.4 Manrope, "Segoe UI", sans-serif;
+}
+.comparison-output .bbox-label[data-align="right"] { right: -2px; left: auto; }
+.comparison-output .bbox-label[data-inside="true"] { transform: none; }
+.image-result-summary { margin: 16px 0 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.image-result-summary dl { display: flex; justify-content: space-between; gap: 10px; }
+.image-result-summary dd { font: 750 18px/1.4 var(--mono); color: var(--accent); }
+.image-result-summary p { margin-top: 5px; color: var(--muted); font-size: 13px; }
 .results-list { display: grid; gap: 8px; }
 .sign-result {
   display: grid;
@@ -476,6 +520,13 @@ video[hidden] { display: none; }
 .sign-result .chip { max-width: min(15ch, 24vw); }
 .sign-result p { margin-top: 4px; color: var(--muted); font-size: 13px; }
 .sign-result small, td small { display: block; }
+.sign-result-id { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.sign-result-number { color: var(--accent); font: 740 13px/1.4 var(--mono); }
+.sign-result-details { display: grid; gap: 5px; margin-top: 6px; font-size: 13px; }
+.sign-result-details div { display: flex; flex-wrap: wrap; gap: 2px 9px; }
+.sign-result-details dt, .sign-result-score small { color: var(--muted); }
+.sign-result-details dd { color: var(--ink); }
+.sign-result-score { text-align: right; }
 .confidence { color: var(--accent); font: 750 14px/1.7 var(--mono); }
 .check { color: var(--muted); font-size: 14px; }
 .camera-media ~ [role="status"]:not(:empty) { margin-top: 12px; }
@@ -600,6 +651,16 @@ td .btn { min-height: 33px; padding: 5px 9px; margin: 2px 5px 2px 0; font-size: 
   .auth-scene { height: 120px; background: linear-gradient(0deg, #14211b80, transparent 60%), var(--street-photo) center 43% / cover; }
   .auth-panel { padding: 21px; }
   .auth-panel .page-heading-copy { flex-direction: row; }
+}
+
+@media (max-width: 550px) {
+  .image-comparison { grid-template-columns: minmax(0, 1fr); }
+  .image-upload .drop { grid-template-columns: auto minmax(0, 1fr); }
+  .image-upload .drop .btn { grid-area: 3 / 2; margin-top: 6px; }
+  .sign-result:has(.sign-result-details) { grid-template-columns: minmax(0, 1fr) auto; }
+  .sign-result:has(.sign-result-details) .sign-result-id { grid-area: 1 / 1; }
+  .sign-result:has(.sign-result-details) .sign-result-score { grid-area: 1 / 2; }
+  .sign-result:has(.sign-result-details) .sign-result-id + div { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -29,23 +29,45 @@ export function Upload({ accept, file, onFile, label, hint }) {
   </div>;
 }
 
-export function BoundingBoxes({ width, height, detections, unclassified = [] }) {
+const confidence = score => `${Math.round(score * 100)}%`;
+
+export function BoundingBoxes({ width, height, detections, unclassified = [], detailed = false }) {
   if (!width || !height) return null;
-  const items = [...detections, ...unclassified.map(box => ({ box }))];
+  const items = [...unclassified.map(box => ({ box })), ...detections];
   return <div className="boxes" aria-hidden="true">{items.map((item, index) => {
     const [left, top, right, bottom] = item.box;
+    const alignRight = left > width - right;
+    let badge = item.code;
+    if (item.code && detailed) {
+      const number = index - unclassified.length + 1;
+      badge = detections.length > 6 ? number : `${number} · ${item.name} — ${confidence(item.score)}`;
+    }
     return <div className={item.code ? "bbox" : "bbox bbox-unclassified"} key={index} style={{
       left: `${100 * left / width}%`, top: `${100 * top / height}%`,
-      width: `${100 * (right-left) / width}%`, height: `${100 * (bottom-top) / height}%`
-    }}>{item.code && <span>{item.code}</span>}</div>;
+      width: `${100 * (right - left) / width}%`, height: `${100 * (bottom - top) / height}%`,
+      "--label-space": 100 * (alignRight ? right : width - left) / width,
+    }}>{item.code && <span className={detailed ? "bbox-label" : undefined}
+      data-align={detailed && alignRight ? "right" : undefined}
+      data-inside={detailed && top / height < .1 ? "true" : undefined}>{badge}</span>}</div>;
   })}</div>;
 }
 
-export function DetectionList({ detections }) {
+export function DetectionList({ detections, detailed = false }) {
   if (!detections.length) return <EmptyState>Không tìm thấy biển báo đạt ngưỡng.</EmptyState>;
   return <div className="results-list">{detections.map((item, index) => <article className="sign-result" key={index}>
-    <span className="chip code">{item.code}</span><div><strong>{item.name}</strong>{item.category && <small>{item.category}</small>}
-    {item.meaning && item.meaning !== item.name && <p>{item.meaning}</p>}</div>
-    <span className="confidence">{Math.round(item.score * 100)}%</span>
+    <div className="sign-result-id">
+      {detailed && <span className="sign-result-number" aria-label={`Biển số ${index + 1}`}>{index + 1}</span>}
+      <span className="chip code">{item.code}</span>
+    </div>
+    <div><strong>{item.name}</strong>{item.category && <small>{item.category}</small>}
+      {detailed ? <dl className="sign-result-details">
+        <div><dt>Vị trí (trái, trên, phải, dưới)</dt><dd>{item.box.join(", ")} px</dd></div>
+        <div><dt>Ý nghĩa</dt><dd>{item.meaning || "Chưa có trong cơ sở dữ liệu."}</dd></div>
+      </dl> : item.meaning && item.meaning !== item.name && <p>{item.meaning}</p>}
+    </div>
+    <div className={detailed ? "sign-result-score" : undefined}>
+      {detailed && <small>Độ tin cậy</small>}
+      <span className="confidence">{confidence(item.score)}</span>
+    </div>
   </article>)}</div>;
 }

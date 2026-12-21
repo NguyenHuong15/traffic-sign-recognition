@@ -174,7 +174,7 @@ def load_image(path: Path) -> Image.Image:
 
 
 def draw_detections(image: Image.Image, detections: list[Detection], *,
-                    unclassified: Sequence[Box] = ()) -> Image.Image:
+                    unclassified: Sequence[Box] = (), detailed: bool = False) -> Image.Image:
     result = image.copy()
     draw = ImageDraw.Draw(result)
     line = max(2, min(image.size) // 250)
@@ -185,6 +185,10 @@ def draw_detections(image: Image.Image, detections: list[Detection], *,
         left, top, right, bottom = detection.box
         draw.rectangle((left, top, right - 1, bottom - 1), outline=BOX_COLOR, width=line)
         text = f"{index}  {detection.code}  {detection.score:.0%}"
+        if detailed and len(detections) <= 6:
+            description = f"{index} · {detection.name} — {detection.score:.0%}"
+            if draw.textlength(description, font=typeface) + 12 <= image.width:
+                text = description
         label_width = round(draw.textlength(text, font=typeface)) + 12
         label_height = typeface.size + 8
         label_left = max(0, min(left, image.width - label_width))

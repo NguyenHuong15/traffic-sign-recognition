@@ -61,7 +61,8 @@ def process(file, db, user, threshold, annotated):
                 from app import Detection as LocalDetection, draw_detections
 
                 rows = [LocalDetection(item.code, item.name, item.score, item.box) for item in detections]
-                with draw_detections(pixels, rows, unclassified=unclassified) as result, BytesIO() as stream:
+                with (draw_detections(pixels, rows, unclassified=unclassified, detailed=True) as result,
+                      BytesIO() as stream):
                     result.save(stream, format="JPEG", quality=90)
                     rendered = "data:image/jpeg;base64," + b64encode(stream.getvalue()).decode("ascii")
     enrich_results(db, detections)

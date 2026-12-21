@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { BoundingBoxes, DetectionList, Upload } from "../components/detection/Media";
 import { AuthProvider } from "../contexts/AuthContext";
@@ -36,7 +36,11 @@ describe("detection interface", () => {
       .mockResolvedValueOnce({ ok: true, json: async () => ({ detections: [] }) })
       .mockResolvedValueOnce({ ok: true, json: async () => ({
         image: { width: 80, height: 60 },
-        detections: [{ code: "P.102", name: "Cấm đi ngược chiều", score: .846, box: [10, 10, 30, 30] }],
+        detections: [{
+          code: "P.102", name: "Cấm đi ngược chiều", score: .846, box: [10, 10, 30, 30],
+          meaning: "Báo hướng bị cấm đi vào tại đầu đường đặt biển.",
+        }],
+        unclassified: [[35, 12, 58, 36]],
       }) });
     vi.stubGlobal("fetch", fetchImage);
     vi.stubGlobal("URL", Object.assign(class extends URL {}, {
@@ -54,6 +58,17 @@ describe("detection interface", () => {
     fireEvent.click(screen.getByRole("button", { name: "Thử lại ở ngưỡng 25%" }));
 
     expect(await screen.findByText("Cấm đi ngược chiều")).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Ảnh tải lên" }).closest("figure").querySelector(".bbox")).toBeNull();
+    const output = screen.getByRole("img", { name: "Ảnh kết quả với vị trí các biển báo" }).closest("figure");
+    expect(output.querySelector(".bbox-label").textContent).toBe("1 · Cấm đi ngược chiều — 85%");
+    expect(output.querySelectorAll(".bbox-unclassified")).toHaveLength(1);
+    const summary = screen.getByText("Số biển báo nhận diện được").closest("dl");
+    expect(summary.querySelector("dd").textContent).toBe("1");
+    const sign = within(screen.getByRole("article"));
+    expect(sign.getByText("10, 10, 30, 30 px")).toBeTruthy();
+    expect(sign.getByText("P.102")).toBeTruthy();
+    expect(sign.getByText("85%")).toBeTruthy();
+    expect(sign.getByText("Báo hướng bị cấm đi vào tại đầu đường đặt biển.")).toBeTruthy();
     expect(screen.getByRole("slider").value).toBe("0.25");
     expect(fetchImage.mock.calls[1][0]).toBe("/api/detect/image?threshold=0.25");
     expect(fetchImage.mock.calls[1][1].body.get("file")).toBe(file);

@@ -79,6 +79,10 @@ flowchart TD
 
 React/Vite/Tailwind hiển thị giao diện responsive và Chart.js tổng hợp lịch sử. FastAPI xử lý HTTP, WebSocket và xác thực. SQLAlchemy lưu dữ liệu trên MySQL. YOLOv8n học hộp và lớp từ VNTS v8, chọn checkpoint bằng Validation trước khi đánh giá Test. [Kiến trúc](system-architecture.md) · [Báo cáo AI](../ai/README.md#đánh-giá-mô-hình) · [Bảng thực nghiệm](../ai/results/results.csv)
 
+### Kết quả đầu ra
+
+Trang nhận diện ảnh đặt ảnh đầu vào cạnh ảnh đầu ra. Mỗi khung trên ảnh đầu ra có số thứ tự để đối chiếu với biển trong danh sách. Phần dưới ảnh cho biết số biển đã nhận diện, mã và tên từng biển, độ tin cậy, vị trí theo pixel và ý nghĩa tra từ cơ sở dữ liệu khi có. Vùng viền xám chưa xác định được mã được đếm riêng. [Giao diện nhận diện ảnh](../frontend/src/pages/ImageDetection.jsx)
+
 ## Kết quả và giới hạn
 
 Giao diện hỗ trợ ảnh, video, camera, đọc biển theo khả năng thiết bị, tra cứu, lịch sử và Admin. Dữ liệu biển chưa đại diện đầy đủ mọi đường phố và điều kiện Việt Nam. Khi lớp chỉ có vài ảnh Test, chỉ số lớp có độ bất định cao. Video lấy mẫu và giữ khung giữa các lần suy luận, nên hộp có thể dịch lệch khi camera chuyển động nhanh. Hệ thống nghiên cứu phục vụ minh họa, không thay thế khả năng quan sát của người lái.

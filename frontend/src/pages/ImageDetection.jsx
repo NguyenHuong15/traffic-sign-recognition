@@ -53,21 +53,46 @@ export default function ImageDetection() {
     Tải ảnh để nhận diện biển báo và tra cứu mã biển trong <Link to="/signs" className="text-link">danh mục</Link>.
     {!token && !accountLoading && <> <Link to="/login" state={{ from: "/image" }} className="text-link">Đăng nhập</Link> trước khi nhận diện để lưu vào lịch sử cá nhân.</>}
   </PageHeading>
-    <div className="split-layout"><section className="panel"><h2>Ảnh đầu vào</h2>
+    <section className="panel image-upload"><h2>Chọn ảnh</h2>
       <Upload accept="image/jpeg,image/png,image/webp,.jfif" file={file} onFile={choose} label="Kéo, thả hoặc dán ảnh vào đây" hint="JPEG, PNG, WebP · tối đa 10 MiB"/>
-      {preview && <div className="media"><img src={preview} alt="Ảnh tải lên"/>{result && <BoundingBoxes {...result.image} detections={result.detections} unclassified={result.unclassified}/>}</div>}
       <div className="detection-controls">
         <label className="range"><span>Độ tin cậy tối thiểu</span> <strong>{percentage(threshold)}</strong><input type="range" min=".05" max=".95" step=".05" value={threshold} onChange={event => setThreshold(Number(event.target.value))}/></label>
         <button className="btn primary" disabled={!file || pending} onClick={() => detect(file, threshold)}><ScanLine size={18}/>Nhận diện</button>
       </div>
-    </section><section className="panel results-panel"><div className="panel-heading"><h2>Kết quả</h2>{result?.mode === "mock" && <span className="chip">Giả lập</span>}</div>
-      <ErrorMessage message={error}/>{pending && <Loading/>}
-      {result?.unclassified?.length > 0 && <p className="result-summary" role="status">
-        Đã nhận diện {result.detections.length} biển. {result.unclassified.length} vùng viền xám chưa xác định được mã. Thử ảnh gốc rõ hơn hoặc cắt vùng cần đọc.
-      </p>}
-      {result?.detections.length > 0 && <DetectionList detections={result.detections}/>}
-      {result?.annotated_image && (result.detections.length > 0 || result.unclassified?.length > 0) &&
-        <a className="btn secondary" href={result.annotated_image} download="ket-qua.jpg"><Download size={17}/>Tải ảnh kết quả</a>}
+    </section>
+    <section className="panel results-panel" aria-labelledby="image-results-heading">
+      <div className="panel-heading">
+        <h2 id="image-results-heading">Kết quả nhận diện</h2>
+        <div className="image-result-actions">
+          {result?.mode === "mock" && <span className="chip">Giả lập</span>}
+          {result?.annotated_image && (result.detections.length > 0 || result.unclassified?.length > 0) &&
+            <a className="btn secondary" href={result.annotated_image} download="ket-qua.jpg"><Download size={17}/>Tải ảnh kết quả</a>}
+        </div>
+      </div>
+      <ErrorMessage message={error}/>
+      {preview ? <div className="image-comparison">
+        <figure>
+          <figcaption>Đầu vào</figcaption>
+          <div className="media"><img src={preview} alt="Ảnh tải lên"/></div>
+        </figure>
+        <figure>
+          <figcaption>Đầu ra</figcaption>
+          {result ? <div className="media comparison-output">
+            <img src={preview} alt="Ảnh kết quả với vị trí các biển báo"/>
+            <BoundingBoxes {...result.image} detections={result.detections} unclassified={result.unclassified} detailed/>
+          </div> : <div className="comparison-placeholder">
+            {pending ? <Loading>Đang nhận diện…</Loading> : <p>Bấm Nhận diện để xem kết quả.</p>}
+          </div>}
+        </figure>
+      </div> : <EmptyState>Tải ảnh lên để nhận diện biển báo.</EmptyState>}
+      {result && <div className="image-result-summary" role="status">
+        <dl>
+          <dt>Số biển báo nhận diện được</dt>
+          <dd>{result.detections.length}</dd>
+        </dl>
+        {result.unclassified?.length > 0 && <p>{result.unclassified.length} vùng viền xám chưa xác định được mã.</p>}
+      </div>}
+      {result?.detections.length > 0 && <DetectionList detections={result.detections} detailed/>}
       {result?.detections.length === 0 && !result.unclassified?.length && <>
         <EmptyState>Không tìm thấy biển báo đạt ngưỡng {percentage(result.threshold)}.</EmptyState>
         {result.threshold > DEFAULT_THRESHOLD && (
@@ -77,10 +102,9 @@ export default function ImageDetection() {
           }}>Thử lại ở ngưỡng {percentage(DEFAULT_THRESHOLD)}</button>
         )}
       </>}
-      {!result && !pending && !error && <EmptyState>Kết quả sẽ xuất hiện sau khi nhận diện.</EmptyState>}
       {result?.history_id && result.mode === "model" && <div className="actions">
         <Link className="text-link" to={`/history/${result.history_id}`}>Lượt nhận diện đã lưu</Link>
         <Link className="text-link" to="/dashboard">Xem thống kê cá nhân</Link>
       </div>}
-    </section></div></>;
+    </section></>;
 }
