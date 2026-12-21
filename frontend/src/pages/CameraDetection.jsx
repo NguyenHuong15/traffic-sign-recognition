@@ -3,7 +3,8 @@ import { Camera, Square } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 import { cameraUrl } from "../services/api";
 import { BoundingBoxes, DetectionList } from "../components/detection/Media";
-import { ErrorMessage } from "../components/common/Feedback";
+import { EmptyState, ErrorMessage, Loading } from "../components/common/Feedback";
+import PageHeading from "../components/common/PageHeading";
 
 export default function CameraDetection() {
   const { token } = useAuth();
@@ -95,9 +96,13 @@ export default function CameraDetection() {
       current.timer = setTimeout(() => { release(current); setState("off"); }, 3500);
     } else { release(current); setState("off"); }
   }
-  return <><h1>Camera trực tiếp</h1><p className="lead">Nhận diện qua camera trình duyệt và tùy chọn đọc tên biển báo.</p>
+  return <><PageHeading icon={Camera} title="Camera trực tiếp">Nhận diện qua camera trình duyệt và tùy chọn đọc tên biển báo.</PageHeading>
     <div className="split-layout"><section className="panel"><h2>Camera</h2>
-      <div className="media camera-media"><video ref={video} muted playsInline/>{result && state === "live" && <BoundingBoxes {...result}/>}</div>
+      <div className="media camera-media">
+        <video ref={video} muted playsInline hidden={state === "off"}/>
+        {state === "off" && <div className="camera-standby"><span className="drop-icon"><Camera size={25} aria-hidden="true"/></span>Camera đang tắt</div>}
+        {result && state === "live" && <BoundingBoxes {...result}/>}
+      </div>
       <div className="actions">{state === "off" ? <button className="btn primary" onClick={start}><Camera size={17}/>Bật camera</button>
         : <button className="btn secondary" onClick={stop} disabled={state === "stopping"}><Square size={16}/>Tắt camera</button>}
         <label className="check"><input type="checkbox" checked={speech} disabled={!window.speechSynthesis} onChange={event => {
@@ -105,6 +110,10 @@ export default function CameraDetection() {
           if (!event.target.checked) window.speechSynthesis.cancel();
         }}/>Cảnh báo tiếng Việt</label>
       </div><p className="muted" role="status">{state === "starting" ? "Đang mở camera…" : notice}</p><ErrorMessage message={error}/>
-      </section><section className="panel"><h2>Biển báo trong khung hình</h2>{result && <DetectionList detections={result.detections}/>}</section>
+      </section><section className="panel results-panel"><h2>Biển báo trong khung hình</h2>
+        {result && <DetectionList detections={result.detections}/>}
+        {!result && state === "live" && <Loading>Đang nhận khung hình…</Loading>}
+        {!result && state !== "live" && <EmptyState>Kết quả sẽ xuất hiện khi camera nhận diện.</EmptyState>}
+      </section>
     </div></>;
 }

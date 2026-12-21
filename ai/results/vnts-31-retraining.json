@@ -1,0 +1,388 @@
+{
+  "source": "maitam/vietnamese-traffic-signs v8",
+  "initial_checkpoint": "ai/weights/best.pt (Kaggle YOLO11m v6)",
+  "checkpoint": "ai/runs/vnts-31-yolo11m/weights/best.pt",
+  "onnx": "ai/weights/vnts-31-yolo11m.onnx",
+  "sha256": "6faf9a4e714009566e7b3b27e6833888577c83faf10453d10abaaf0e8f9647dd",
+  "evaluation_note": "The test split was excluded from this fine-tuning. The starting checkpoint also used VNTS v8, so it may have seen some of these frames in its original training.",
+  "training": {
+    "images": 2001,
+    "validation_images": 638,
+    "classes": 31,
+    "epochs": 2,
+    "imgsz": 416,
+    "validation_map50": 0.76845,
+    "validation_map50_95": 0.55739
+  },
+  "video_and_camera_inference": {
+    "before": {
+      "model": "vnts-v2.onnx",
+      "still_image": false,
+      "split": "test",
+      "images": 282,
+      "threshold": 0.25,
+      "iou": 0.5,
+      "ground_truth": 776,
+      "true_positives": 314,
+      "false_positives": 191,
+      "precision": 0.6217821782178218,
+      "recall": 0.40463917525773196,
+      "p50_ms": 96.3,
+      "classes": {
+        "P.102": {
+          "ground_truth": 45,
+          "true_positives": 21,
+          "false_positives": 0
+        },
+        "P.106a": {
+          "ground_truth": 3,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.107": {
+          "ground_truth": 1,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.123a": {
+          "ground_truth": 42,
+          "true_positives": 42,
+          "false_positives": 59
+        },
+        "P.123b": {
+          "ground_truth": 14,
+          "true_positives": 0,
+          "false_positives": 8
+        },
+        "P.124a": {
+          "ground_truth": 10,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.127-40": {
+          "ground_truth": 40,
+          "true_positives": 6,
+          "false_positives": 4
+        },
+        "P.127-50": {
+          "ground_truth": 30,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.127-60": {
+          "ground_truth": 51,
+          "true_positives": 42,
+          "false_positives": 1
+        },
+        "P.127-80": {
+          "ground_truth": 33,
+          "true_positives": 14,
+          "false_positives": 0
+        },
+        "P.130": {
+          "ground_truth": 121,
+          "true_positives": 47,
+          "false_positives": 27
+        },
+        "P.131a": {
+          "ground_truth": 62,
+          "true_positives": 48,
+          "false_positives": 44
+        },
+        "W.201a": {
+          "ground_truth": 6,
+          "true_positives": 6,
+          "false_positives": 0
+        },
+        "W.201b": {
+          "ground_truth": 8,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "W.207": {
+          "ground_truth": 15,
+          "true_positives": 9,
+          "false_positives": 24
+        },
+        "W.221b": {
+          "ground_truth": 11,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "W.224": {
+          "ground_truth": 27,
+          "true_positives": 13,
+          "false_positives": 3
+        },
+        "W.245a": {
+          "ground_truth": 39,
+          "true_positives": 12,
+          "false_positives": 7
+        },
+        "W.246a": {
+          "ground_truth": 1,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "R.302a": {
+          "ground_truth": 45,
+          "true_positives": 30,
+          "false_positives": 0
+        },
+        "R.415a": {
+          "ground_truth": 22,
+          "true_positives": 8,
+          "false_positives": 7
+        },
+        "I.407a": {
+          "ground_truth": 51,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "I.434a": {
+          "ground_truth": 53,
+          "true_positives": 16,
+          "false_positives": 7
+        },
+        "P.111": {
+          "ground_truth": 17,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.117": {
+          "ground_truth": 0,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.124d": {
+          "ground_truth": 13,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.129": {
+          "ground_truth": 0,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.139": {
+          "ground_truth": 2,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "R.303": {
+          "ground_truth": 0,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "W.205a": {
+          "ground_truth": 12,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "W.205b": {
+          "ground_truth": 2,
+          "true_positives": 0,
+          "false_positives": 0
+        }
+      }
+    },
+    "after": {
+      "model": "vnts-31-yolo11m.onnx",
+      "still_image": false,
+      "split": "test",
+      "images": 282,
+      "threshold": 0.25,
+      "iou": 0.5,
+      "ground_truth": 776,
+      "true_positives": 558,
+      "false_positives": 103,
+      "precision": 0.8441754916792739,
+      "recall": 0.7190721649484536,
+      "p50_ms": 511.38,
+      "classes": {
+        "P.102": {
+          "ground_truth": 45,
+          "true_positives": 42,
+          "false_positives": 1
+        },
+        "P.106a": {
+          "ground_truth": 3,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.107": {
+          "ground_truth": 1,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.123a": {
+          "ground_truth": 42,
+          "true_positives": 42,
+          "false_positives": 5
+        },
+        "P.123b": {
+          "ground_truth": 14,
+          "true_positives": 14,
+          "false_positives": 2
+        },
+        "P.124a": {
+          "ground_truth": 10,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.127-40": {
+          "ground_truth": 40,
+          "true_positives": 17,
+          "false_positives": 7
+        },
+        "P.127-50": {
+          "ground_truth": 30,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.127-60": {
+          "ground_truth": 51,
+          "true_positives": 33,
+          "false_positives": 0
+        },
+        "P.127-80": {
+          "ground_truth": 33,
+          "true_positives": 30,
+          "false_positives": 0
+        },
+        "P.130": {
+          "ground_truth": 121,
+          "true_positives": 94,
+          "false_positives": 7
+        },
+        "P.131a": {
+          "ground_truth": 62,
+          "true_positives": 62,
+          "false_positives": 2
+        },
+        "W.201a": {
+          "ground_truth": 6,
+          "true_positives": 6,
+          "false_positives": 0
+        },
+        "W.201b": {
+          "ground_truth": 8,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "W.207": {
+          "ground_truth": 15,
+          "true_positives": 12,
+          "false_positives": 1
+        },
+        "W.221b": {
+          "ground_truth": 11,
+          "true_positives": 2,
+          "false_positives": 1
+        },
+        "W.224": {
+          "ground_truth": 27,
+          "true_positives": 26,
+          "false_positives": 1
+        },
+        "W.245a": {
+          "ground_truth": 39,
+          "true_positives": 37,
+          "false_positives": 11
+        },
+        "W.246a": {
+          "ground_truth": 1,
+          "true_positives": 0,
+          "false_positives": 4
+        },
+        "R.302a": {
+          "ground_truth": 45,
+          "true_positives": 43,
+          "false_positives": 3
+        },
+        "R.415a": {
+          "ground_truth": 22,
+          "true_positives": 20,
+          "false_positives": 15
+        },
+        "I.407a": {
+          "ground_truth": 51,
+          "true_positives": 34,
+          "false_positives": 2
+        },
+        "I.434a": {
+          "ground_truth": 53,
+          "true_positives": 25,
+          "false_positives": 12
+        },
+        "P.111": {
+          "ground_truth": 17,
+          "true_positives": 14,
+          "false_positives": 15
+        },
+        "P.117": {
+          "ground_truth": 0,
+          "true_positives": 0,
+          "false_positives": 14
+        },
+        "P.124d": {
+          "ground_truth": 13,
+          "true_positives": 1,
+          "false_positives": 0
+        },
+        "P.129": {
+          "ground_truth": 0,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.139": {
+          "ground_truth": 2,
+          "true_positives": 2,
+          "false_positives": 0
+        },
+        "R.303": {
+          "ground_truth": 0,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "W.205a": {
+          "ground_truth": 12,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "W.205b": {
+          "ground_truth": 2,
+          "true_positives": 2,
+          "false_positives": 0
+        }
+      }
+    }
+  },
+  "photo_and_video_regression": {
+    "images.jfif": {
+      "P.127-50": true,
+      "P.123a": true
+    },
+    "biển báo.jpg": {
+      "R.122": true
+    },
+    "Lap-bien-chi-dan-bien-bao-giao-thong-cho-moi-tuyen-duong-Viet-Nam.jpg": {
+      "P.110a": true,
+      "P.127-50": true,
+      "P.112": true,
+      "P.128": true,
+      "I": true,
+      "P.117": true,
+      "W.240": true
+    },
+    "demo-frame.jpg": {
+      "W.201a": true
+    }
+  },
+  "local_latency": {
+    "frames": 13,
+    "device": "CPU Intel Core i5-10400H",
+    "baseline_median_ms": 62,
+    "new_median_ms": 253
+  }
+}

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from random import Random
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-from detector import load_image
+from app import load_image
 from .analyze_errors import error_counts
 from .dataset_common import load_classes, read_labels, CLASSES_FILE
 from .inference import get_detector

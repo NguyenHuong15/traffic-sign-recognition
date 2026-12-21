@@ -1,18 +1,25 @@
 """Admin account status, catalog and aggregate statistics."""
 
+from io import BytesIO
 from typing import Annotated
-from fastapi import APIRouter, Depends, Query
-from pydantic import BaseModel, ConfigDict, StringConstraints
+
+from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
+from PIL import Image
+from pydantic import BaseModel, ConfigDict, Json, StringConstraints
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
+from ..core.config import settings
 from ..core.dependencies import AdminUser, Db, failure, require_admin
-from ..models import Category, TrafficSign, User
+from ..models import Category, TrafficSign, TrafficSignImage, User
+from ..services.file_service import validate_image
 from ..services.history_service import summarize
 from .auth import public_user
 from .signs import category_data, sign_data, sign_query
 
 router = APIRouter(prefix="/api/admin", tags=["Quản trị"], dependencies=[Depends(require_admin)])
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
+SignImageFile = Annotated[UploadFile, File(description="Ảnh tĩnh JPEG, PNG hoặc WebP.")]
+MAX_SIGN_UPLOAD_BODY = settings.max_upload_bytes + 64 * 1024
 
 
 class StatusForm(BaseModel):
@@ -74,11 +81,42 @@ def signs(db: Db, q: str = Query("", max_length=100)):
     return [sign_data(row) for row in db.scalars(sign_query(q, ""))]
 
 
+def save_new_sign(form: NewSignForm, db: Db, image: TrafficSignImage | None = None):
+    category = lookup(db, Category, form.category_id)
+    sign = TrafficSign(**form.model_dump(exclude={"category_id"}), category=category, image=image)
+    db.add(sign)
+    commit(db)
+    return sign_data(sign)
+
+
+def encode_sign_image(file: UploadFile) -> bytes:
+    _, pixels = validate_image(file, settings, keep_pixels=True)
+    with pixels, BytesIO() as output:
+        pixels.thumbnail((384, 384), Image.Resampling.LANCZOS)
+        pixels.save(output, format="WEBP", quality=88)
+        return output.getvalue()
+
+
 @router.post("/signs", status_code=201)
 def add_sign(form: NewSignForm, db: Db):
-    category = lookup(db, Category, form.category_id)
-    sign = TrafficSign(**form.model_dump(exclude={"category_id"}), category=category)
-    db.add(sign)
+    return save_new_sign(form, db)
+
+
+@router.post("/signs/with-image", status_code=201, max_body_size=MAX_SIGN_UPLOAD_BODY,
+             form_limits={"max_files": 1, "max_fields": 1})
+def add_sign_with_image(sign: Annotated[Json[NewSignForm], Form()], file: SignImageFile, db: Db):
+    return save_new_sign(sign, db, TrafficSignImage(content=encode_sign_image(file)))
+
+
+@router.put("/signs/{key}/image", max_body_size=MAX_SIGN_UPLOAD_BODY,
+            form_limits={"max_files": 1, "max_fields": 0})
+def update_sign_image(key: int, file: SignImageFile, db: Db):
+    sign = lookup(db, TrafficSign, key)
+    content = encode_sign_image(file)
+    if sign.image is None:
+        sign.image = TrafficSignImage(content=content)
+    else:
+        sign.image.content = content
     commit(db)
     return sign_data(sign)
 

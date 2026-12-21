@@ -42,13 +42,21 @@ def summarize(db, user_id=None):
     query = select(DetectionSession).where(DetectionSession.mode == "model")
     if user_id is not None:
         query = query.where(DetectionSession.user_id == user_id)
-    sessions = db.scalars(query).all()
+    sessions = db.scalars(query.order_by(DetectionSession.created_at, DetectionSession.id)).all()
     dates = Counter(str(row.created_at.date()) for row in sessions)
     sources = Counter(row.source for row in sessions)
-    signs = Counter((item.code, item.name) for row in sessions for item in row.details)
+    names = {}
+    signs = Counter()
+    for row in sessions:
+        for item in row.details:
+            names[item.code] = item.name
+            signs[item.code] += 1
+    top = signs.most_common(10)
+    catalog_names = dict(db.execute(select(TrafficSign.yolo_name, TrafficSign.name)
+                                    .where(TrafficSign.yolo_name.in_([code for code, _ in top]))).all())
     return {"sessions": len(sessions), "signs": signs.total(), "sources": dict(sources),
             "series": [{"date": date, "count": dates[date]} for date in sorted(dates)],
-            "top": [{"code": key[0], "name": key[1], "count": count} for key, count in signs.most_common(10)]}
+            "top": [{"code": code, "name": catalog_names.get(code, names[code]), "count": count} for code, count in top]}
 
 
 class SessionSigns:

@@ -64,7 +64,7 @@ Phản hồi HTTP `200` minh họa với ảnh 640 × 480 pixel.
 }
 ```
 
-`box` có thứ tự `[trái, trên, phải, dưới]` tính bằng pixel, gốc ở góc trên trái của ảnh sau khi áp dụng hướng EXIF. `score` nằm trong khoảng từ 0 đến 1. Chế độ `mock` trả một biển mẫu ở giữa ảnh nếu đạt ngưỡng. Chế độ `model` trả các biển VTSR nhận diện được. Mảng `detections` rỗng khi không có kết quả đạt ngưỡng.
+`box` có thứ tự `[trái, trên, phải, dưới]` tính bằng pixel, gốc ở góc trên trái của ảnh sau khi áp dụng hướng EXIF. `score` nằm trong khoảng từ 0 đến 1. Chế độ `mock` trả một biển mẫu ở giữa ảnh nếu đạt ngưỡng. Chế độ `model` trả các biển mô hình nhận diện được theo ngưỡng người dùng chọn. Mảng `detections` rỗng khi không có kết quả đạt ngưỡng.
 
 Các lỗi đầu vào dùng chung cấu trúc `{"error":{"code":"missing_file","message":"Thiếu trường file chứa ảnh."}}`.
 
@@ -78,11 +78,11 @@ Các lỗi đầu vào dùng chung cấu trúc `{"error":{"code":"missing_file",
 
 ## Bật nhận diện bằng mô hình
 
-Chế độ `model` dùng trọng số VTSR đã huấn luyện sẵn và chạy trên CPU qua ONNX Runtime. [Nguồn mô hình VTSR](https://huggingface.co/liamxdev/vtsr)
+Docker cấu hình mô hình chính VNTS v2 và chạy trên CPU qua ONNX Runtime. Ảnh tĩnh có thể dùng thêm VTSR nếu trọng số đã được tải vào `models/`. Khi chạy backend trực tiếp ở chế độ `model` và bỏ trống `BACKEND_MODEL_PATH`, backend dùng riêng VTSR. [Nguồn mô hình VTSR](https://huggingface.co/liamxdev/vtsr)
 
 ```powershell
 python -m pip install -r requirements.txt -r backend/requirements.txt onnxruntime
-python download_model.py
+python app.py --download-model
 $env:BACKEND_DETECTION_MODE = 'model'
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```

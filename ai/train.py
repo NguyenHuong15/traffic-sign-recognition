@@ -19,14 +19,18 @@ def main():
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--batch", type=int, default=12)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--freeze", type=int, default=7)
+    parser.add_argument("--save-period", type=int, default=-1)
     parser.add_argument("--threads", type=int, default=5)
+    parser.add_argument("--no-amp", action="store_true", help="Train in full precision.")
     args = parser.parse_args()
     torch.set_num_threads(args.threads)
     tuned = args.profile == "tuned"
     YOLO(args.model).train(
         data=str(args.data.resolve()), project=str(args.project.resolve()), name=args.name, epochs=args.epochs,
         fraction=args.fraction, imgsz=args.imgsz, batch=args.batch, device=args.device, workers=0, seed=42,
-        freeze=7, optimizer="AdamW", lr0=.0015 if tuned else .002,
+        freeze=args.freeze, save_period=args.save_period, amp=not args.no_amp,
+        optimizer="AdamW", lr0=.0015 if tuned else .002,
         warmup_epochs=.5 if tuned else 3., **training_augmentation(args.profile),
     )
 

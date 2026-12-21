@@ -18,8 +18,19 @@
   "W.224": "Cảnh báo vị trí người đi bộ có thể cắt ngang đường.",
   "W.245a": "Cảnh báo cần giảm tốc độ tại khu vực có biển.",
   "W.246a": "Cảnh báo vật cản có thể vòng tránh về hai phía theo chỉ dẫn tại chỗ.",
+  "R.122": "Yêu cầu phương tiện dừng lại trước khi đi tiếp.",
   "R.302a": "Chỉ hướng được yêu cầu đi vòng qua chướng ngại vật về bên phải.",
   "R.415a": "Chỉ cách bố trí làn đường theo từng loại phương tiện.",
   "I.407a": "Chỉ dẫn đoạn đường tổ chức giao thông một chiều.",
-  "I.434a": "Chỉ dẫn vị trí bến hoặc điểm dừng xe buýt."
+  "I.434a": "Chỉ dẫn vị trí bến hoặc điểm dừng xe buýt.",
+  "P.111": "Nhóm biển cấm xe gắn máy hoặc xe ba bánh. Ký hiệu trên biển cho biết loại xe bị cấm.",
+  "P.139": "Báo hai hướng đi thẳng và rẽ phải bị cấm tại nút giao.",
+  "W.205b": "Cảnh báo sắp đến nơi giao nhau cùng mức của các đường cùng cấp.",
+  "P.110a": "Báo đường cấm xe đạp đi qua.",
+  "P.112": "Báo đoạn đường cấm người đi bộ đi qua.",
+  "P.115": "Biển ghi giới hạn trọng tải toàn bộ xe, tính cả người và hàng hóa trên xe.",
+  "P.117": "Biển ghi chiều cao tối đa cho phép của xe và hàng chở trên xe.",
+  "P.128": "Báo đoạn đường cấm sử dụng còi.",
+  "W.240": "Cảnh báo phía trước có hầm đường bộ.",
+  "I": "Biển chỉ dẫn hướng đi tới địa danh được ghi trên biển."
 }

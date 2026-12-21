@@ -6,21 +6,23 @@ import json
 from pathlib import Path
 from threading import Lock
 
-from detector import Detection, draw_detections, load_image
+from app import Detection, draw_detections, load_image
 
 
 class CheckpointDetector:
     def __init__(self, model_path):
         from ultralytics import YOLO
+        from .inference import traffic_sign_labels
 
-        classes = json.loads(Path(__file__).with_name("classes.json").read_text(encoding="utf-8"))
-        self.labels = {row["yolo_name"]: row["name_vi"] for row in classes}
+        self.labels = traffic_sign_labels()
         self.model = YOLO(model_path)
+        self.codes = list(self.model.names.values())
+        self.image_size = self.model.overrides.get("imgsz", 320)
         self.lock = Lock()
 
     def detect(self, image, threshold):
         with self.lock:
-            result = self.model.predict(image, imgsz=320, conf=threshold, device="cpu", verbose=False)[0]
+            result = self.model.predict(image, imgsz=self.image_size, conf=threshold, device="cpu", verbose=False)[0]
             boxes = result.boxes.data.cpu().tolist()
         detected = []
         for x1, y1, x2, y2, score, class_id in boxes:
@@ -37,7 +39,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path)
-    parser.add_argument("--model", type=Path, default=Path("ai/models/best.onnx"))
+    parser.add_argument("--model", type=Path, default=Path("ai/weights/vnts-v2.onnx"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--threshold", type=float, default=.25)
     args = parser.parse_args()

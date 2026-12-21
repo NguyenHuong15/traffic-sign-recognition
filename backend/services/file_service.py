@@ -5,7 +5,7 @@ from io import BytesIO
 from fastapi import HTTPException, UploadFile
 from PIL import Image
 
-from image_utils import prepare_image
+from app import prepare_image
 
 from ..core.config import Settings
 from ..schemas.detection import ImageMetadata

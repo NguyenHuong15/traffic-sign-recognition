@@ -53,6 +53,13 @@ CREATE INDEX ix_traffic_signs_category_id ON traffic_signs (category_id);
 
 CREATE INDEX ix_traffic_signs_code ON traffic_signs (code);
 
+CREATE TABLE IF NOT EXISTS traffic_sign_images (
+	sign_id INTEGER NOT NULL,
+	content MEDIUMBLOB NOT NULL,
+	PRIMARY KEY (sign_id),
+	FOREIGN KEY(sign_id) REFERENCES traffic_signs (id) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS detection_details (
 	id INTEGER NOT NULL AUTO_INCREMENT,
 	detection_id INTEGER NOT NULL,

@@ -1,0 +1,77 @@
+{
+  "dataset": "maitam/vietnamese-traffic-signs, version 8",
+  "model": "vnts-expansion.onnx",
+  "input_size": 416,
+  "sha256": "8d15f0ac3fb27310c55b36ce20df249e2078036de29d7a98b640e19a74a92d4a",
+  "training_images": 739,
+  "training_closeups": 230,
+  "candidate_classes": 15,
+  "measurement": "Supplemental model before merging with the main detector. Matches require the same class and IoU >= 0.5. The negative split samples existing VNTS test images whose source labels have no candidate classes.",
+  "score_thresholds": {
+    "P.111": 0.65,
+    "P.139": 0.65,
+    "W.205b": 0.65
+  },
+  "results": {
+    "val": {
+      "images": 207,
+      "classes": {
+        "P.111": {
+          "ground_truth": 107,
+          "true_positives": 69,
+          "false_positives": 2
+        },
+        "P.139": {
+          "ground_truth": 10,
+          "true_positives": 10,
+          "false_positives": 0
+        },
+        "W.205b": {
+          "ground_truth": 9,
+          "true_positives": 8,
+          "false_positives": 0
+        }
+      }
+    },
+    "test": {
+      "images": 103,
+      "classes": {
+        "P.111": {
+          "ground_truth": 85,
+          "true_positives": 56,
+          "false_positives": 0
+        },
+        "P.139": {
+          "ground_truth": 2,
+          "true_positives": 2,
+          "false_positives": 0
+        },
+        "W.205b": {
+          "ground_truth": 2,
+          "true_positives": 2,
+          "false_positives": 0
+        }
+      }
+    },
+    "negative": {
+      "images": 66,
+      "classes": {
+        "P.111": {
+          "ground_truth": 0,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "P.139": {
+          "ground_truth": 0,
+          "true_positives": 0,
+          "false_positives": 0
+        },
+        "W.205b": {
+          "ground_truth": 0,
+          "true_positives": 0,
+          "false_positives": 0
+        }
+      }
+    }
+  }
+}

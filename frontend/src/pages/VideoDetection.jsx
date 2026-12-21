@@ -3,7 +3,8 @@ import { Download, Video } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 import { api, fileBody } from "../services/api";
 import { DetectionList, Upload, useObjectURL } from "../components/detection/Media";
-import { ErrorMessage } from "../components/common/Feedback";
+import { EmptyState, ErrorMessage } from "../components/common/Feedback";
+import PageHeading from "../components/common/PageHeading";
 
 export default function VideoDetection() {
   const { token } = useAuth();
@@ -44,13 +45,14 @@ export default function VideoDetection() {
     catch (cause) { setError(cause.message); }
     finally { setPending(false); }
   }
-  return <><h1>Nhận diện video</h1><p className="lead">Xử lý video và lưu kết quả vào lịch sử cá nhân.</p>
+  return <><PageHeading icon={Video} title="Nhận diện video">Xử lý video và lưu kết quả vào lịch sử cá nhân.</PageHeading>
     <div className="split-layout"><section className="panel"><h2>Video đầu vào</h2>
       {busy ? <p>{file?.name}</p> : <Upload accept="video/*,.mkv" file={file} onFile={value => { setFile(value); setJob(null); setResult(null); setError(""); }} label="Kéo và thả video" hint="MP4, MOV, AVI, WebM, MKV · tối đa 80 MiB và 120 giây"/>}
       {preview && <video controls src={preview}/>}
       <button className="btn primary" disabled={!file || busy} onClick={submit}><Video size={17}/>Nhận diện video</button></section>
-      <section className="panel"><h2>Kết quả</h2><ErrorMessage message={error}/>
-        {busy && <div role="status"><p>{pending ? "Đang tải lên…" : job.status === "queued" ? "Đang đợi xử lý…" : `Đã xử lý ${job.progress}%`}</p><progress value={job?.progress || 0} max="100"/></div>}
+      <section className="panel results-panel"><h2>Kết quả</h2><ErrorMessage message={error}/>
+        {!busy && !error && job?.status !== "done" && <EmptyState>Video đã xử lý sẽ hiển thị ở đây.</EmptyState>}
+        {busy && <div className="job-progress" role="status"><p>{pending ? "Đang tải lên…" : job.status === "queued" ? "Đang đợi xử lý…" : `Đã xử lý ${job.progress}%`}</p><progress value={job?.progress || 0} max="100"/></div>}
         {output && <><video controls src={output}/><a href={output} download="ket-qua.mp4" className="btn secondary"><Download size={17}/>Tải video kết quả</a></>}
         {job?.status === "done" && <DetectionList detections={job.detections}/>}
       </section></div></>;

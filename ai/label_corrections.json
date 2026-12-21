@@ -1,4 +1,66 @@
 {
+  "0060.txt": [
+    {
+      "after": "46 0.347916667 0.524074074 0.029166667 0.062962963",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "0061.txt": [
+    {
+      "after": "46 0.356250000 0.526851852 0.029166667 0.061111111",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "0187.txt": [
+    {
+      "after": "49 0.438020833 0.377777778 0.038541667 0.070370370",
+      "reason": "Bổ sung biển P.124c sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "49 0.929166667 0.379629630 0.037500000 0.074074074",
+      "reason": "Bổ sung biển P.124c sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "0593.txt": [
+    {
+      "after": "43 0.027083333 0.102777778 0.054166667 0.205555556",
+      "reason": "Bổ sung biển W.239b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "0674.txt": [
+    {
+      "after": "17 0.982291667 0.299074074 0.035416667 0.161111111",
+      "reason": "Bổ sung biển P.124a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "0783.txt": [
+    {
+      "after": "41 0.219270833 0.024074074 0.069791667 0.048148148",
+      "reason": "Bổ sung biển P.127-40 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.307291667 0.023148148 0.064583333 0.046296296",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "0800.txt": [
+    {
+      "after": "18 0.610937500 0.513888889 0.019791667 0.038888889",
+      "reason": "Bổ sung biển P.107 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "0801.txt": [
+    {
+      "after": "18 0.609375000 0.488888889 0.018750000 0.044444444",
+      "reason": "Bổ sung biển P.107 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "0805.txt": [
+    {
+      "after": "10 0.468229167 0.028703704 0.067708333 0.057407407",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
   "0884.txt": [
     {
       "line": 2,
@@ -7,12 +69,510 @@
       "reason": "Bi?n tam gi?c d?nh cho ng??i ?i b?, ??i chi?u v?i khung li?n tr??c v? sau."
     }
   ],
+  "1062.txt": [
+    {
+      "after": "3 0.044791667 0.510185185 0.012500000 0.031481481",
+      "reason": "Bổ sung biển R.302a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1145.txt": [
+    {
+      "after": "10 0.317187500 0.681481481 0.021875000 0.055555556",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "32 0.298958333 0.659259259 0.012500000 0.025925926",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1165.txt": [
+    {
+      "after": "13 0.947395833 0.059259259 0.103125000 0.114814815",
+      "reason": "Bổ sung biển W.245a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1167.txt": [
+    {
+      "after": "22 0.420833333 0.433333333 0.020833333 0.048148148",
+      "reason": "Bổ sung biển W.221b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1168.txt": [
+    {
+      "after": "22 0.439583333 0.410185185 0.020833333 0.050000000",
+      "reason": "Bổ sung biển W.221b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1181.txt": [
+    {
+      "after": "10 0.850000000 0.182407407 0.170833333 0.305555556",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1206.txt": [
+    {
+      "after": "5 0.744791667 0.075000000 0.118750000 0.146296296",
+      "reason": "Bổ sung biển W.207 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1211.txt": [
+    {
+      "after": "12 0.329166667 0.414814815 0.060416667 0.074074074",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1212.txt": [
+    {
+      "after": "12 0.305208333 0.429629630 0.062500000 0.074074074",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1213.txt": [
+    {
+      "after": "12 0.293750000 0.430555556 0.062500000 0.079629630",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1218.txt": [
+    {
+      "after": "39 0.010416667 0.287037037 0.020833333 0.044444444",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "10 0.025520833 0.374074074 0.019791667 0.033333333",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1220.txt": [
+    {
+      "after": "12 0.036458333 0.525000000 0.072916667 0.098148148",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1221.txt": [
+    {
+      "after": "12 0.021354167 0.525925926 0.042708333 0.103703704",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1223.txt": [
+    {
+      "after": "23 0.039583333 0.261111111 0.025000000 0.040740741",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.021875000 0.104629630 0.031250000 0.057407407",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "10 0.041145833 0.217592593 0.026041667 0.046296296",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1224.txt": [
+    {
+      "after": "23 0.097395833 0.200000000 0.028125000 0.044444444",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "10 0.098958333 0.154629630 0.027083333 0.050000000",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1225.txt": [
+    {
+      "after": "23 0.143750000 0.206481481 0.027083333 0.046296296",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "10 0.144791667 0.157407407 0.027083333 0.048148148",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1228.txt": [
+    {
+      "after": "41 0.105208333 0.027777778 0.039583333 0.051851852",
+      "reason": "Bổ sung biển P.127-40 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1229.txt": [
+    {
+      "after": "39 0.140625000 0.023148148 0.039583333 0.046296296",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1236.txt": [
+    {
+      "after": "10 0.050000000 0.033333333 0.050000000 0.066666667",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1242.txt": [
+    {
+      "after": "23 0.031770833 0.196296296 0.063541667 0.125925926",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1243.txt": [
+    {
+      "after": "23 0.035416667 0.179629630 0.070833333 0.137037037",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "10 0.039062500 0.053703704 0.076041667 0.103703704",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1244.txt": [
+    {
+      "after": "23 0.042187500 0.133333333 0.084375000 0.148148148",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1245.txt": [
+    {
+      "after": "23 0.031770833 0.075925926 0.063541667 0.148148148",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1267.txt": [
+    {
+      "after": "22 0.976041667 0.658333333 0.045833333 0.105555556",
+      "reason": "Bổ sung biển W.221b sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "13 0.976562500 0.558333333 0.044791667 0.094444444",
+      "reason": "Bổ sung biển W.245a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1268.txt": [
+    {
+      "after": "13 0.987500000 0.526851852 0.025000000 0.105555556",
+      "reason": "Bổ sung biển W.245a sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "22 0.986979167 0.642592593 0.026041667 0.103703704",
+      "reason": "Bổ sung biển W.221b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1272.txt": [
+    {
+      "after": "10 0.471875000 0.063888889 0.114583333 0.120370370",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "41 0.849479167 0.938888889 0.019791667 0.037037037",
+      "reason": "Bổ sung biển P.127-40 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1275.txt": [
+    {
+      "after": "25 0.867708333 0.937962963 0.020833333 0.027777778",
+      "reason": "Bổ sung biển S.505a-xe-may sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1276.txt": [
+    {
+      "after": "25 0.851041667 0.920370370 0.022916667 0.029629630",
+      "reason": "Bổ sung biển S.505a-xe-may sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1331.txt": [
+    {
+      "after": "12 0.327777778 0.829687500 0.114814815 0.094791667",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1367.txt": [
+    {
+      "after": "32 0.396875000 0.197222222 0.039583333 0.068518519",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1370.txt": [
+    {
+      "after": "32 0.398437500 0.214814815 0.044791667 0.077777778",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1380.txt": [
+    {
+      "after": "32 0.555729167 0.078703704 0.128125000 0.153703704",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1404.txt": [
+    {
+      "after": "8 0.984375000 0.378703704 0.031250000 0.116666667",
+      "reason": "Bổ sung biển I.434a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1423.txt": [
+    {
+      "after": "10 0.496875000 0.050000000 0.077083333 0.100000000",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1501.txt": [
+    {
+      "after": "32 0.975520833 0.258333333 0.048958333 0.161111111",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1502.txt": [
+    {
+      "after": "32 0.976562500 0.248148148 0.046875000 0.162962963",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1503.txt": [
+    {
+      "after": "32 0.977083333 0.241666667 0.045833333 0.168518519",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1504.txt": [
+    {
+      "after": "32 0.975000000 0.250925926 0.050000000 0.175925926",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1514.txt": [
+    {
+      "after": "40 0.467187500 0.362037037 0.019791667 0.035185185",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.488541667 0.362037037 0.020833333 0.035185185",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "29 0.514583333 0.426851852 0.020833333 0.035185185",
+      "reason": "Bổ sung biển P.104 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1515.txt": [
+    {
+      "after": "40 0.437500000 0.314814815 0.020833333 0.040740741",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.458854167 0.315740741 0.019791667 0.038888889",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "29 0.486458333 0.378703704 0.020833333 0.038888889",
+      "reason": "Bổ sung biển P.104 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1516.txt": [
+    {
+      "after": "40 0.461979167 0.383333333 0.021875000 0.037037037",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.484375000 0.384259259 0.020833333 0.038888889",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1517.txt": [
+    {
+      "after": "40 0.451041667 0.388888889 0.020833333 0.040740741",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.473437500 0.388888889 0.021875000 0.040740741",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1518.txt": [
+    {
+      "after": "39 0.463020833 0.372222222 0.019791667 0.040740741",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "40 0.442187500 0.371296296 0.021875000 0.038888889",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1537.txt": [
+    {
+      "after": "39 0.458333333 0.371296296 0.018750000 0.042592593",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "40 0.435416667 0.371296296 0.020833333 0.042592593",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "38 0.820312500 0.578703704 0.019791667 0.038888889",
+      "reason": "Bổ sung biển P.127-50 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1538.txt": [
+    {
+      "after": "39 0.460416667 0.360185185 0.020833333 0.042592593",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "40 0.436458333 0.360185185 0.020833333 0.042592593",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1591.txt": [
+    {
+      "after": "37 0.479687500 0.668518519 0.063541667 0.051851852",
+      "reason": "Bổ sung biển W.205b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1693.txt": [
+    {
+      "after": "38 0.990104167 0.550000000 0.019791667 0.062962963",
+      "reason": "Bổ sung biển P.127-50 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1694.txt": [
+    {
+      "after": "20 0.993229167 0.476851852 0.013541667 0.061111111",
+      "reason": "Bổ sung biển P.103a sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "38 0.993229167 0.545370370 0.013541667 0.064814815",
+      "reason": "Bổ sung biển P.127-50 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1695.txt": [
+    {
+      "after": "38 0.993750000 0.534259259 0.012500000 0.061111111",
+      "reason": "Bổ sung biển P.127-50 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "20 0.994270833 0.463888889 0.011458333 0.061111111",
+      "reason": "Bổ sung biển P.103a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1840.txt": [
+    {
+      "after": "10 0.395312500 0.975925926 0.051041667 0.040740741",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1855.txt": [
+    {
+      "after": "10 0.240625000 0.974074074 0.085416667 0.048148148",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1891.txt": [
+    {
+      "after": "39 0.374479167 0.241666667 0.023958333 0.050000000",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1893.txt": [
+    {
+      "after": "39 0.375520833 0.241666667 0.028125000 0.053703704",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1894.txt": [
+    {
+      "after": "39 0.376041667 0.236111111 0.029166667 0.053703704",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1896.txt": [
+    {
+      "after": "39 0.406770833 0.234259259 0.026041667 0.053703704",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1897.txt": [
+    {
+      "after": "39 0.395312500 0.228703704 0.028125000 0.057407407",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1898.txt": [
+    {
+      "after": "39 0.394270833 0.220370370 0.026041667 0.051851852",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1899.txt": [
+    {
+      "after": "39 0.432812500 0.217592593 0.026041667 0.053703704",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1900.txt": [
+    {
+      "after": "39 0.426562500 0.188888889 0.026041667 0.051851852",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1901.txt": [
+    {
+      "after": "39 0.443750000 0.180555556 0.025000000 0.053703704",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1902.txt": [
+    {
+      "after": "39 0.439062500 0.187962963 0.026041667 0.053703704",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "40 0.408854167 0.186111111 0.026041667 0.053703704",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1904.txt": [
+    {
+      "after": "39 0.445312500 0.190740741 0.026041667 0.055555556",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "40 0.416145833 0.189814815 0.026041667 0.053703704",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1909.txt": [
+    {
+      "after": "40 0.375000000 0.140740741 0.029166667 0.059259259",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.407291667 0.142592593 0.027083333 0.055555556",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1917.txt": [
+    {
+      "after": "23 0.465104167 0.313888889 0.030208333 0.057407407",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.858333333 0.356481481 0.029166667 0.053703704",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1919.txt": [
+    {
+      "after": "39 0.864062500 0.375000000 0.030208333 0.053703704",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
   "1925.txt": [
     {
       "line": 2,
       "before": "39 0.379127 0.031017 0.037741 0.061587",
       "after": "40 0.379127 0.031017 0.037741 0.061587",
       "reason": "Bi?n ph?a tr?i ghi 80 km/h."
+    },
+    {
+      "after": "39 0.897395833 0.350000000 0.032291667 0.059259259",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
     }
   ],
   "1929.txt": [
@@ -31,6 +591,230 @@
       "reason": "Bi?n ph?a tr?i ghi 80 km/h."
     }
   ],
+  "1952.txt": [
+    {
+      "after": "23 0.426041667 0.269444444 0.045833333 0.079629630",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1953.txt": [
+    {
+      "after": "39 0.988020833 0.287037037 0.023958333 0.074074074",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1960.txt": [
+    {
+      "after": "23 0.416666667 0.258333333 0.054166667 0.098148148",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1961.txt": [
+    {
+      "after": "23 0.412500000 0.288888889 0.056250000 0.100000000",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1962.txt": [
+    {
+      "after": "23 0.404166667 0.278703704 0.058333333 0.105555556",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "1978.txt": [
+    {
+      "after": "10 0.297916667 0.031481481 0.104166667 0.062962963",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2015.txt": [
+    {
+      "after": "32 0.815625000 0.403703704 0.012500000 0.018518519",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2016.txt": [
+    {
+      "after": "32 0.832812500 0.456481481 0.011458333 0.020370370",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2017.txt": [
+    {
+      "after": "32 0.769270833 0.399074074 0.011458333 0.020370370",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2031.txt": [
+    {
+      "after": "32 0.994270833 0.441666667 0.011458333 0.053703704",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2051.txt": [
+    {
+      "after": "32 0.994270833 0.468518519 0.011458333 0.055555556",
+      "reason": "Bổ sung biển P.123b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2074.txt": [
+    {
+      "after": "18 0.872916667 0.305555556 0.039583333 0.077777778",
+      "reason": "Bổ sung biển P.107 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2087.txt": [
+    {
+      "after": "18 0.983333333 0.172222222 0.033333333 0.114814815",
+      "reason": "Bổ sung biển P.107 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2118.txt": [
+    {
+      "after": "39 0.530208333 0.326851852 0.014583333 0.031481481",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2119.txt": [
+    {
+      "after": "39 0.566145833 0.343518519 0.013541667 0.035185185",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2120.txt": [
+    {
+      "after": "39 0.549479167 0.338888889 0.015625000 0.037037037",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2121.txt": [
+    {
+      "after": "39 0.527604167 0.339814815 0.013541667 0.035185185",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "40 0.507812500 0.339814815 0.013541667 0.031481481",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2123.txt": [
+    {
+      "after": "39 0.538020833 0.350925926 0.015625000 0.031481481",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2129.txt": [
+    {
+      "after": "39 0.516145833 0.307407407 0.015625000 0.037037037",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2131.txt": [
+    {
+      "after": "39 0.527083333 0.214814815 0.016666667 0.033333333",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "40 0.505729167 0.215740741 0.015625000 0.035185185",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2132.txt": [
+    {
+      "after": "40 0.493750000 0.202777778 0.016666667 0.038888889",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2142.txt": [
+    {
+      "after": "5 0.984375000 0.076851852 0.031250000 0.138888889",
+      "reason": "Bổ sung biển W.207 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2214.txt": [
+    {
+      "after": "3 0.440625000 0.505555556 0.010416667 0.025925926",
+      "reason": "Bổ sung biển R.302a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2332.txt": [
+    {
+      "after": "39 0.515625000 0.324074074 0.016666667 0.037037037",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2334.txt": [
+    {
+      "after": "39 0.511458333 0.323148148 0.018750000 0.035185185",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2335.txt": [
+    {
+      "after": "39 0.509895833 0.307407407 0.017708333 0.040740741",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "40 0.489062500 0.307407407 0.015625000 0.037037037",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2339.txt": [
+    {
+      "after": "39 0.505729167 0.300000000 0.019791667 0.040740741",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "40 0.484375000 0.300925926 0.016666667 0.038888889",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2340.txt": [
+    {
+      "after": "40 0.474479167 0.310185185 0.017708333 0.038888889",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.496875000 0.312962963 0.018750000 0.037037037",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2341.txt": [
+    {
+      "after": "39 0.476562500 0.285185185 0.019791667 0.037037037",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "40 0.454166667 0.284259259 0.016666667 0.035185185",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2342.txt": [
+    {
+      "after": "40 0.473437500 0.311111111 0.017708333 0.037037037",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.495833333 0.312962963 0.018750000 0.037037037",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2343.txt": [
+    {
+      "after": "40 0.478125000 0.308333333 0.018750000 0.038888889",
+      "reason": "Bổ sung biển P.127-80 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.500520833 0.307407407 0.019791667 0.037037037",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2353.txt": [
+    {
+      "after": "23 0.523437500 0.381481481 0.021875000 0.040740741",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    }
+  ],
   "2368.txt": [
     {
       "line": 2,
@@ -45,6 +829,10 @@
     {
       "after": "12 0.856250000 0.308333333 0.139583333 0.150000000",
       "reason": "B? sung bi?n g?p l?n b?n ph?i."
+    },
+    {
+      "after": "23 0.522916667 0.310185185 0.029166667 0.053703704",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
     }
   ],
   "2369.txt": [
@@ -61,6 +849,344 @@
     {
       "after": "12 0.867708333 0.334259259 0.147916667 0.153703704",
       "reason": "B? sung bi?n g?p l?n b?n ph?i."
+    },
+    {
+      "after": "23 0.522916667 0.336111111 0.029166667 0.053703704",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2381.txt": [
+    {
+      "after": "12 0.938541667 0.224074074 0.122916667 0.285185185",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2408.txt": [
+    {
+      "after": "23 0.351562500 0.280555556 0.026041667 0.051851852",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2433.txt": [
+    {
+      "after": "26 0.862239583 0.519907407 0.011979167 0.023148148",
+      "reason": "Bổ sung biển W.246a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2436.txt": [
+    {
+      "after": "26 0.830468750 0.248148148 0.010937500 0.022222222",
+      "reason": "Bổ sung biển W.246a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2437.txt": [
+    {
+      "after": "26 0.873177083 0.330555556 0.011979167 0.022222222",
+      "reason": "Bổ sung biển W.246a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2457.txt": [
+    {
+      "after": "26 0.993750000 0.312500000 0.012500000 0.043518519",
+      "reason": "Bổ sung biển W.246a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2479.txt": [
+    {
+      "after": "8 0.579687500 0.522222222 0.008333333 0.027777778",
+      "reason": "Bổ sung biển I.434a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2492.txt": [
+    {
+      "after": "12 0.945312500 0.072222222 0.109375000 0.138888889",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2524.txt": [
+    {
+      "after": "2 0.020052083 0.067592593 0.040104167 0.135185185",
+      "reason": "Bổ sung biển P.102 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "3 0.018489583 0.217129630 0.036979167 0.163888889",
+      "reason": "Bổ sung biển R.302a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2529.txt": [
+    {
+      "after": "10 0.281770833 0.649074074 0.011458333 0.024074074",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2530.txt": [
+    {
+      "after": "10 0.294010417 0.655555556 0.011979167 0.025925926",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2535.txt": [
+    {
+      "after": "45 0.479427083 0.586111111 0.007812500 0.025925926",
+      "reason": "Bổ sung biển I.407a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2543.txt": [
+    {
+      "after": "10 0.957552083 0.042592593 0.084895833 0.085185185",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2555.txt": [
+    {
+      "after": "45 0.864322917 0.618981481 0.007812500 0.032407407",
+      "reason": "Bổ sung biển I.407a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2560.txt": [
+    {
+      "after": "10 0.634375000 0.498611111 0.012500000 0.030555556",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2561.txt": [
+    {
+      "after": "10 0.629687500 0.495833333 0.013541667 0.028703704",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2564.txt": [
+    {
+      "after": "45 0.987760417 0.481944444 0.022395833 0.047222222",
+      "reason": "Bổ sung biển I.407a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2598.txt": [
+    {
+      "after": "2 0.010677083 0.177777778 0.021354167 0.098148148",
+      "reason": "Bổ sung biển P.102 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "3 0.009895833 0.280092593 0.019791667 0.095370370",
+      "reason": "Bổ sung biển R.302a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2623.txt": [
+    {
+      "after": "12 0.556770833 0.400925926 0.021875000 0.031481481",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2624.txt": [
+    {
+      "after": "12 0.565364583 0.379166667 0.022395833 0.030555556",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2637.txt": [
+    {
+      "after": "46 0.572135417 0.421296296 0.008854167 0.024074074",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2639.txt": [
+    {
+      "after": "46 0.567187500 0.421759259 0.008333333 0.019444444",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2643.txt": [
+    {
+      "after": "46 0.584375000 0.477314815 0.008333333 0.021296296",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2645.txt": [
+    {
+      "after": "46 0.546093750 0.424537037 0.008854167 0.023148148",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2647.txt": [
+    {
+      "after": "46 0.587500000 0.435185185 0.009375000 0.022222222",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2648.txt": [
+    {
+      "after": "46 0.580208333 0.445833333 0.009375000 0.021296296",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2694.txt": [
+    {
+      "after": "39 0.660677083 0.248148148 0.018229167 0.033333333",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.684114583 0.248148148 0.018229167 0.035185185",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "39 0.636718750 0.246759259 0.019270833 0.034259259",
+      "reason": "Bổ sung biển P.127-60 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2724.txt": [
+    {
+      "after": "6 0.545312500 0.643981481 0.008333333 0.019444444",
+      "reason": "Bổ sung biển W.201a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2746.txt": [
+    {
+      "after": "46 0.982812500 0.482407407 0.034375000 0.161111111",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2766.txt": [
+    {
+      "after": "13 0.684895833 0.741203704 0.018750000 0.036111111",
+      "reason": "Bổ sung biển W.245a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2793.txt": [
+    {
+      "after": "50 0.577864583 0.428703704 0.007812500 0.014814815",
+      "reason": "Bổ sung biển W.201b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2794.txt": [
+    {
+      "after": "50 0.570052083 0.424074074 0.007812500 0.016666667",
+      "reason": "Bổ sung biển W.201b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2795.txt": [
+    {
+      "after": "50 0.555468750 0.428240741 0.009895833 0.015740741",
+      "reason": "Bổ sung biển W.201b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2796.txt": [
+    {
+      "after": "50 0.547395833 0.426851852 0.009375000 0.016666667",
+      "reason": "Bổ sung biển W.201b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2797.txt": [
+    {
+      "after": "50 0.571093750 0.401388889 0.008854167 0.019444444",
+      "reason": "Bổ sung biển W.201b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2879.txt": [
+    {
+      "after": "17 0.973958333 0.079629630 0.052083333 0.159259259",
+      "reason": "Bổ sung biển P.124a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2899.txt": [
+    {
+      "after": "46 0.985677083 0.203240741 0.028645833 0.156481481",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "50 0.984375000 0.354166667 0.031250000 0.128703704",
+      "reason": "Bổ sung biển W.201b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2900.txt": [
+    {
+      "after": "23 0.015364583 0.105092593 0.030729167 0.099074074",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "10 0.017447917 0.025925926 0.034895833 0.051851852",
+      "reason": "Bổ sung biển P.130 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2918.txt": [
+    {
+      "after": "13 0.577604167 0.363425926 0.030208333 0.067592593",
+      "reason": "Bổ sung biển W.245a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2925.txt": [
+    {
+      "after": "8 0.023177083 0.177314815 0.046354167 0.171296296",
+      "reason": "Bổ sung biển I.434a sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "50 0.022656250 0.048611111 0.045312500 0.097222222",
+      "reason": "Bổ sung biển W.201b sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2926.txt": [
+    {
+      "after": "8 0.016145833 0.142129630 0.032291667 0.184259259",
+      "reason": "Bổ sung biển I.434a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2936.txt": [
+    {
+      "after": "13 0.961197917 0.080092593 0.077604167 0.160185185",
+      "reason": "Bổ sung biển W.245a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2998.txt": [
+    {
+      "after": "6 0.531250000 0.824074074 0.008333333 0.022222222",
+      "reason": "Bổ sung biển W.201a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "2999.txt": [
+    {
+      "after": "13 0.987500000 0.318981481 0.025000000 0.184259259",
+      "reason": "Bổ sung biển W.245a sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "38 0.532552083 0.783796296 0.006770833 0.017592593",
+      "reason": "Bổ sung biển P.127-50 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "6 0.528645833 0.824074074 0.010416667 0.024074074",
+      "reason": "Bổ sung biển W.201a sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "38 0.541406250 0.784259259 0.008854167 0.018518519",
+      "reason": "Bổ sung biển P.127-50 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3015.txt": [
+    {
+      "after": "38 0.685156250 0.585648148 0.009895833 0.026851852",
+      "reason": "Bổ sung biển P.127-50 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3016.txt": [
+    {
+      "after": "38 0.648177083 0.549074074 0.010937500 0.027777778",
+      "reason": "Bổ sung biển P.127-50 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3038.txt": [
+    {
+      "after": "46 0.521093750 0.617129630 0.010937500 0.028703704",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3039.txt": [
+    {
+      "after": "6 0.965625000 0.281481481 0.068750000 0.337037037",
+      "reason": "Bổ sung biển W.201a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3045.txt": [
+    {
+      "after": "12 0.716666667 0.531018519 0.075000000 0.143518519",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
     }
   ],
   "3046.txt": [
@@ -77,6 +1203,94 @@
     {
       "after": "12 0.727343750 0.522222222 0.080729167 0.157407407",
       "reason": "B? sung ph?n ch? d?n l?n b?n d??i hai bi?n t?c ??."
+    },
+    {
+      "after": "23 0.382031250 0.609259259 0.021354167 0.042592593",
+      "reason": "Bổ sung biển P.111 sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "46 0.658333333 0.661111111 0.017708333 0.037037037",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "6 0.421354167 0.677777778 0.011458333 0.025925926",
+      "reason": "Bổ sung biển W.201a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3054.txt": [
+    {
+      "after": "12 0.821093750 0.431018519 0.128645833 0.250925926",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3060.txt": [
+    {
+      "after": "12 0.972135417 0.227314815 0.054687500 0.445370370",
+      "reason": "Bổ sung biển R.415a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3114.txt": [
+    {
+      "after": "45 0.329427083 0.815277778 0.006770833 0.019444444",
+      "reason": "Bổ sung biển I.407a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3126.txt": [
+    {
+      "after": "48 0.965885417 0.329629630 0.068229167 0.301851852",
+      "reason": "Bổ sung biển W.210 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3133.txt": [
+    {
+      "after": "14 0.480989583 0.330555556 0.009895833 0.025925926",
+      "reason": "Bổ sung biển P.106a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3134.txt": [
+    {
+      "after": "14 0.480468750 0.348148148 0.009895833 0.024074074",
+      "reason": "Bổ sung biển P.106a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3135.txt": [
+    {
+      "after": "14 0.498177083 0.335185185 0.009895833 0.025925926",
+      "reason": "Bổ sung biển P.106a sau khi đối chiếu ảnh gốc."
+    },
+    {
+      "after": "46 0.597135417 0.344907407 0.009895833 0.025000000",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3146.txt": [
+    {
+      "after": "46 0.485156250 0.457870370 0.010937500 0.025000000",
+      "reason": "Bổ sung biển P.131a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3165.txt": [
+    {
+      "after": "14 0.988020833 0.306944444 0.023958333 0.137962963",
+      "reason": "Bổ sung biển P.106a sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3172.txt": [
+    {
+      "after": "47 0.144270833 0.635185185 0.014583333 0.033333333",
+      "reason": "Bổ sung biển P.124b1 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3173.txt": [
+    {
+      "after": "47 0.201822917 0.609259259 0.015104167 0.031481481",
+      "reason": "Bổ sung biển P.124b1 sau khi đối chiếu ảnh gốc."
+    }
+  ],
+  "3174.txt": [
+    {
+      "after": "47 0.224218750 0.603703704 0.015104167 0.031481481",
+      "reason": "Bổ sung biển P.124b1 sau khi đối chiếu ảnh gốc."
     }
   ]
 }

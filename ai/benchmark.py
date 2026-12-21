@@ -6,7 +6,7 @@ from pathlib import Path
 import platform
 from statistics import mean
 from time import perf_counter
-from detector import load_image
+from app import load_image
 from .inference import get_detector
 
 

@@ -1,6 +1,6 @@
 """Render the same detection overlay used by the desktop and API."""
 
-from detector import draw_detections
+from app import draw_detections
 
 
 def save_prediction(image, detections, output):

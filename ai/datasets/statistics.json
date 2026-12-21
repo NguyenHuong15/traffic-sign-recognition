@@ -1,22 +1,22 @@
 {
   "total": {
     "images": 2786,
-    "boxes": 6524
+    "boxes": 6674
   },
   "splits": {
     "train": {
       "images": 1948,
-      "boxes": 4366,
+      "boxes": 4458,
       "image_percentage": 69.92
     },
     "val": {
       "images": 559,
-      "boxes": 1428,
+      "boxes": 1472,
       "image_percentage": 20.06
     },
     "test": {
       "images": 279,
-      "boxes": 730,
+      "boxes": 744,
       "image_percentage": 10.01
     }
   },
@@ -31,16 +31,16 @@
         "boxes": 353
       },
       "val": {
-        "images": 71,
-        "boxes": 71
+        "images": 72,
+        "boxes": 72
       },
       "test": {
-        "images": 45,
-        "boxes": 45
+        "images": 46,
+        "boxes": 46
       },
       "total": {
-        "images": 466,
-        "boxes": 469
+        "images": 468,
+        "boxes": 471
       }
     },
     {
@@ -50,19 +50,19 @@
       "name_vi": "Cấm xe ô tô tải",
       "train": {
         "images": 33,
-        "boxes": 71
+        "boxes": 74
       },
       "val": {
-        "images": 11,
-        "boxes": 11
+        "images": 12,
+        "boxes": 12
       },
       "test": {
         "images": 3,
         "boxes": 3
       },
       "total": {
-        "images": 47,
-        "boxes": 85
+        "images": 48,
+        "boxes": 89
       }
     },
     {
@@ -71,20 +71,20 @@
       "yolo_name": "P.107",
       "name_vi": "Cấm xe ô tô khách và xe ô tô tải",
       "train": {
-        "images": 98,
-        "boxes": 118
+        "images": 100,
+        "boxes": 120
       },
       "val": {
-        "images": 55,
-        "boxes": 95
+        "images": 57,
+        "boxes": 97
       },
       "test": {
         "images": 1,
         "boxes": 1
       },
       "total": {
-        "images": 154,
-        "boxes": 214
+        "images": 158,
+        "boxes": 218
       }
     },
     {
@@ -115,8 +115,8 @@
       "yolo_name": "P.123b",
       "name_vi": "Cấm rẽ phải",
       "train": {
-        "images": 133,
-        "boxes": 133
+        "images": 141,
+        "boxes": 141
       },
       "val": {
         "images": 38,
@@ -127,8 +127,8 @@
         "boxes": 14
       },
       "total": {
-        "images": 185,
-        "boxes": 185
+        "images": 193,
+        "boxes": 193
       }
     },
     {
@@ -137,20 +137,20 @@
       "yolo_name": "P.124a",
       "name_vi": "Cấm quay đầu xe",
       "train": {
-        "images": 77,
-        "boxes": 77
+        "images": 78,
+        "boxes": 78
       },
       "val": {
-        "images": 18,
-        "boxes": 18
+        "images": 19,
+        "boxes": 19
       },
       "test": {
         "images": 10,
         "boxes": 10
       },
       "total": {
-        "images": 105,
-        "boxes": 105
+        "images": 107,
+        "boxes": 107
       }
     },
     {
@@ -159,8 +159,8 @@
       "yolo_name": "P.127-40",
       "name_vi": "Tốc độ tối đa cho phép 40 km/h",
       "train": {
-        "images": 153,
-        "boxes": 153
+        "images": 155,
+        "boxes": 155
       },
       "val": {
         "images": 78,
@@ -171,8 +171,8 @@
         "boxes": 40
       },
       "total": {
-        "images": 271,
-        "boxes": 271
+        "images": 273,
+        "boxes": 273
       }
     },
     {
@@ -182,19 +182,19 @@
       "name_vi": "Tốc độ tối đa cho phép 50 km/h",
       "train": {
         "images": 49,
-        "boxes": 91
+        "boxes": 93
       },
       "val": {
         "images": 36,
         "boxes": 70
       },
       "test": {
-        "images": 30,
-        "boxes": 30
+        "images": 33,
+        "boxes": 33
       },
       "total": {
-        "images": 115,
-        "boxes": 191
+        "images": 118,
+        "boxes": 196
       }
     },
     {
@@ -203,20 +203,20 @@
       "yolo_name": "P.127-60",
       "name_vi": "Tốc độ tối đa cho phép 60 km/h",
       "train": {
-        "images": 213,
-        "boxes": 279
+        "images": 236,
+        "boxes": 307
       },
       "val": {
-        "images": 89,
-        "boxes": 125
+        "images": 99,
+        "boxes": 135
       },
       "test": {
         "images": 39,
         "boxes": 51
       },
       "total": {
-        "images": 341,
-        "boxes": 455
+        "images": 374,
+        "boxes": 493
       }
     },
     {
@@ -225,20 +225,20 @@
       "yolo_name": "P.127-80",
       "name_vi": "Tốc độ tối đa cho phép 80 km/h",
       "train": {
-        "images": 123,
-        "boxes": 123
+        "images": 129,
+        "boxes": 129
       },
       "val": {
-        "images": 56,
-        "boxes": 56
+        "images": 62,
+        "boxes": 62
       },
       "test": {
         "images": 33,
         "boxes": 33
       },
       "total": {
-        "images": 212,
-        "boxes": 212
+        "images": 224,
+        "boxes": 224
       }
     },
     {
@@ -247,20 +247,20 @@
       "yolo_name": "P.130",
       "name_vi": "Cấm dừng xe và đỗ xe",
       "train": {
-        "images": 676,
-        "boxes": 679
+        "images": 684,
+        "boxes": 687
       },
       "val": {
-        "images": 227,
-        "boxes": 265
+        "images": 233,
+        "boxes": 271
       },
       "test": {
-        "images": 121,
-        "boxes": 121
+        "images": 123,
+        "boxes": 123
       },
       "total": {
-        "images": 1024,
-        "boxes": 1065
+        "images": 1040,
+        "boxes": 1081
       }
     },
     {
@@ -269,20 +269,20 @@
       "yolo_name": "P.131a",
       "name_vi": "Cấm đỗ xe",
       "train": {
-        "images": 297,
-        "boxes": 309
+        "images": 306,
+        "boxes": 320
       },
       "val": {
-        "images": 61,
-        "boxes": 61
+        "images": 62,
+        "boxes": 62
       },
       "test": {
         "images": 62,
         "boxes": 62
       },
       "total": {
-        "images": 420,
-        "boxes": 432
+        "images": 430,
+        "boxes": 444
       }
     },
     {
@@ -291,8 +291,8 @@
       "yolo_name": "W.201a",
       "name_vi": "Chỗ ngoặt nguy hiểm vòng bên trái",
       "train": {
-        "images": 137,
-        "boxes": 156
+        "images": 140,
+        "boxes": 160
       },
       "val": {
         "images": 20,
@@ -303,8 +303,8 @@
         "boxes": 6
       },
       "total": {
-        "images": 163,
-        "boxes": 182
+        "images": 166,
+        "boxes": 186
       }
     },
     {
@@ -317,16 +317,16 @@
         "boxes": 55
       },
       "val": {
-        "images": 42,
-        "boxes": 58
+        "images": 43,
+        "boxes": 60
       },
       "test": {
         "images": 8,
         "boxes": 8
       },
       "total": {
-        "images": 105,
-        "boxes": 121
+        "images": 106,
+        "boxes": 123
       }
     },
     {
@@ -335,8 +335,8 @@
       "yolo_name": "W.207",
       "name_vi": "Giao nhau với đường không ưu tiên",
       "train": {
-        "images": 196,
-        "boxes": 196
+        "images": 198,
+        "boxes": 198
       },
       "val": {
         "images": 45,
@@ -347,8 +347,8 @@
         "boxes": 15
       },
       "total": {
-        "images": 256,
-        "boxes": 256
+        "images": 258,
+        "boxes": 258
       }
     },
     {
@@ -357,20 +357,20 @@
       "yolo_name": "W.221b",
       "name_vi": "Đường có gồ giảm tốc",
       "train": {
-        "images": 64,
-        "boxes": 103
+        "images": 66,
+        "boxes": 105
       },
       "val": {
         "images": 17,
         "boxes": 17
       },
       "test": {
-        "images": 11,
-        "boxes": 11
+        "images": 13,
+        "boxes": 13
       },
       "total": {
-        "images": 92,
-        "boxes": 131
+        "images": 96,
+        "boxes": 135
       }
     },
     {
@@ -401,20 +401,20 @@
       "yolo_name": "W.245a",
       "name_vi": "Đi chậm",
       "train": {
-        "images": 281,
-        "boxes": 282
+        "images": 282,
+        "boxes": 283
       },
       "val": {
-        "images": 50,
-        "boxes": 50
+        "images": 52,
+        "boxes": 52
       },
       "test": {
-        "images": 39,
-        "boxes": 39
+        "images": 41,
+        "boxes": 41
       },
       "total": {
-        "images": 370,
-        "boxes": 371
+        "images": 375,
+        "boxes": 376
       }
     },
     {
@@ -423,8 +423,8 @@
       "yolo_name": "W.246a",
       "name_vi": "Chú ý chướng ngại vật – vòng tránh ra hai bên",
       "train": {
-        "images": 65,
-        "boxes": 65
+        "images": 69,
+        "boxes": 69
       },
       "val": {
         "images": 14,
@@ -435,8 +435,8 @@
         "boxes": 1
       },
       "total": {
-        "images": 80,
-        "boxes": 80
+        "images": 84,
+        "boxes": 84
       }
     },
     {
@@ -445,20 +445,20 @@
       "yolo_name": "R.302a",
       "name_vi": "Hướng phải đi vòng chướng ngại vật về bên phải",
       "train": {
-        "images": 336,
-        "boxes": 336
+        "images": 338,
+        "boxes": 338
       },
       "val": {
-        "images": 72,
-        "boxes": 72
+        "images": 73,
+        "boxes": 73
       },
       "test": {
-        "images": 45,
-        "boxes": 45
+        "images": 46,
+        "boxes": 46
       },
       "total": {
-        "images": 453,
-        "boxes": 453
+        "images": 457,
+        "boxes": 457
       }
     },
     {
@@ -467,20 +467,20 @@
       "yolo_name": "R.415a",
       "name_vi": "Biển gộp làn đường theo phương tiện",
       "train": {
-        "images": 160,
-        "boxes": 161
+        "images": 165,
+        "boxes": 166
       },
       "val": {
-        "images": 98,
-        "boxes": 98
+        "images": 104,
+        "boxes": 104
       },
       "test": {
-        "images": 22,
-        "boxes": 22
+        "images": 24,
+        "boxes": 24
       },
       "total": {
-        "images": 280,
-        "boxes": 281
+        "images": 293,
+        "boxes": 294
       }
     },
     {
@@ -493,16 +493,16 @@
         "boxes": 110
       },
       "val": {
-        "images": 34,
-        "boxes": 34
+        "images": 37,
+        "boxes": 37
       },
       "test": {
         "images": 51,
         "boxes": 51
       },
       "total": {
-        "images": 190,
-        "boxes": 195
+        "images": 193,
+        "boxes": 198
       }
     },
     {
@@ -511,20 +511,20 @@
       "yolo_name": "I.434a",
       "name_vi": "Bến xe buýt",
       "train": {
-        "images": 117,
-        "boxes": 117
+        "images": 118,
+        "boxes": 118
       },
       "val": {
-        "images": 42,
-        "boxes": 42
+        "images": 44,
+        "boxes": 44
       },
       "test": {
-        "images": 53,
-        "boxes": 53
+        "images": 54,
+        "boxes": 54
       },
       "total": {
-        "images": 212,
-        "boxes": 212
+        "images": 216,
+        "boxes": 216
       }
     }
   ]

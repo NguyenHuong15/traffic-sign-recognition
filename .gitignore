@@ -236,3 +236,7 @@ ai/results/*/val_batch*.jpg
 frontend/node_modules/
 frontend/dist/
 frontend/playwright-report/
+
+# Published checkpoint and local extracted weights
+!/ai/weights/best.pt
+/best/

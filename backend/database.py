@@ -5,6 +5,9 @@ from pathlib import Path
 from sqlalchemy import create_engine, event, select
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import sessionmaker
+from ai.image_signs import STOP_CODE, STOP_NAME
+from ai.inference import EXPANSION_WEIGHTS, expansion_catalog
+from ai.photo_signs import PHOTO_SIGN_NAMES
 from .core.config import settings
 from .models import Base, Category, TrafficSign
 
@@ -34,7 +37,12 @@ def get_db():
 
 def init_database():
     Base.metadata.create_all(engine)
-    classes = json.loads((ROOT / "ai/classes.json").read_text(encoding="utf-8"))
+    catalog = json.loads((ROOT / "ai/classes.json").read_text(encoding="utf-8"))
+    catalog.append({"code": STOP_CODE, "yolo_name": STOP_CODE, "name_vi": STOP_NAME, "class_id": None})
+    catalog.extend({"code": code, "yolo_name": code, "name_vi": name, "class_id": None}
+                   for code, name in PHOTO_SIGN_NAMES.items())
+    if EXPANSION_WEIGHTS.is_file():
+        catalog.extend({**row, "class_id": None} for row in expansion_catalog().values())
     meanings = json.loads((ROOT / "database/sign_meanings.json").read_text(encoding="utf-8"))
     with SessionLocal.begin() as db:
         categories = {row.slug: row for row in db.scalars(select(Category))}
@@ -44,9 +52,10 @@ def init_database():
                 db.add(categories[slug])
         db.flush()
         known = set(db.scalars(select(TrafficSign.yolo_name)))
-        for item in classes:
+        for item in catalog:
             if item["yolo_name"] not in known:
                 slug = CATEGORIES[item["code"].split(".")[0]][0]
                 db.add(TrafficSign(category_id=categories[slug].id, code=item["code"], yolo_name=item["yolo_name"],
                                    name=item["name_vi"], meaning=meanings.get(item["yolo_name"], item["name_vi"]),
                                    class_id=item["class_id"]))
+                known.add(item["yolo_name"])

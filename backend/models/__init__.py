@@ -1,7 +1,8 @@
 """SQLAlchemy tables for MySQL and local SQLite."""
 
 from datetime import UTC, datetime
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Index, Integer, LargeBinary, String, Text
+from sqlalchemy.dialects.mysql import MEDIUMBLOB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -43,6 +44,15 @@ class TrafficSign(Base):
     class_id: Mapped[int | None] = mapped_column(Integer, unique=True)
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     category: Mapped[Category] = relationship(lazy="joined")
+    image: Mapped["TrafficSignImage | None"] = relationship(
+        lazy="joined", cascade="all, delete-orphan", passive_deletes=True,
+    )
+
+
+class TrafficSignImage(Base):
+    __tablename__ = "traffic_sign_images"
+    sign_id: Mapped[int] = mapped_column(ForeignKey("traffic_signs.id", ondelete="CASCADE"), primary_key=True)
+    content: Mapped[bytes] = mapped_column(LargeBinary().with_variant(MEDIUMBLOB(), "mysql", "mariadb"), deferred=True)
 
 
 class DetectionSession(Base):

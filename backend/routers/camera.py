@@ -11,7 +11,7 @@ from starlette.datastructures import Headers, UploadFile
 from ..core.config import settings
 from ..core.dependencies import authenticated_user
 from ..database import SessionLocal
-from ..services.detection_service import detect_pixels
+from ..services.detection_service import detect_camera_pixels
 from ..services.file_service import validate_image
 from ..services.history_service import SessionSigns, enrich_results, save_session
 
@@ -27,7 +27,7 @@ def detect_frame(payload, threshold):
     file = UploadFile(BytesIO(payload), size=len(payload), filename="frame.jpg", headers=Headers({"Content-Type": "image/jpeg"}))
     meta, pixels = validate_image(file, settings, keep_pixels=True)
     with pixels, SessionLocal() as db:
-        detections = enrich_results(db, detect_pixels(pixels, threshold))
+        detections = enrich_results(db, detect_camera_pixels(pixels, threshold))
     return meta.width, meta.height, detections
 
 

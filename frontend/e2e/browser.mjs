@@ -29,18 +29,34 @@ try {
   await expect(page.getByRole("heading", { name: /Nhận diện.*biển báo giao thông/s })).toBeVisible();
   await snapshot("trang-chu");
 
-  await page.goto("/register");
+  await page.goto("/dashboard");
+  await expect(page.getByRole("heading", {name: "Đăng nhập"})).toBeVisible();
+  await page.getByRole("link", {name: "Tạo tài khoản mới"}).click();
   await page.getByLabel("Họ và tên").fill("Demo Browser");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Mật khẩu").fill(password);
   await page.getByRole("button", {name: "Đăng ký"}).click();
+  await page.getByRole("button", {name: "Tài khoản Demo Browser"}).click();
   await expect(page.getByRole("button", {name: "Đăng xuất"})).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("heading", {name: "Thống kê cá nhân"})).toBeVisible();
+  await expect(page.getByText("Chưa có lượt nhận diện đã lưu để thống kê.")).toBeVisible();
+
+  await page.goto("/signs");
+  await expect(page.getByRole("button", {name: "Thêm biển báo"})).toHaveCount(0);
+  await page.getByRole("button", {name: "Chỉ dẫn", exact: true}).click();
+  await page.getByRole("searchbox").fill("I.434a");
+  await expect(page.locator(".catalog-card")).toHaveCount(1);
+  await page.getByRole("link", {name: /I\.434a.*Bến xe buýt/}).click();
+  await expect(page.getByRole("heading", {name: "Bến xe buýt", exact: true})).toBeVisible();
 
   await page.goto("/image");
   await page.locator('input[type=file]').setInputFiles(resolve("../docs/demo/anh-mau.jpg"));
   await page.getByRole("button", { name: "Nhận diện", exact: true }).click();
   await expect(page.getByRole("link", { name: "Tải ảnh kết quả" })).toBeVisible({timeout: 30000});
   await snapshot("nhan-dien-anh");
+  await page.getByRole("link", {name: "Xem thống kê cá nhân"}).click();
+  await expect(page.getByRole("img", {name: "Lượt nhận diện theo ngày"})).toBeVisible();
 
   await page.goto("/video");
   await page.locator('input[type=file]').setInputFiles(resolve("../docs/demo/video-mau.mp4"));

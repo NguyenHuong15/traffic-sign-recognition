@@ -3,7 +3,43 @@
 from functools import lru_cache
 import json
 from pathlib import Path
-from yolo import YoloDetector, yolo_detector
+from app import YoloDetector, yolo_detector
+
+
+EXPANSION_WEIGHTS = Path(__file__).with_name("weights") / "vnts-expansion.onnx"
+PHOTO_YOLO_WEIGHTS = Path(__file__).with_name("weights") / "vnts-yolo11m-v6.onnx"
+
+
+@lru_cache(maxsize=1)
+def vnts_labels():
+    classes = json.loads(Path(__file__).with_name("classes.json").read_text(encoding="utf-8"))
+    return {row["yolo_name"]: row["name_vi"] for row in classes}
+
+
+@lru_cache(maxsize=1)
+def expansion_classes():
+    classes = json.loads(Path(__file__).with_name("expansion_classes.json").read_text(encoding="utf-8"))
+    return {row["yolo_name"]: row for row in classes}
+
+
+@lru_cache(maxsize=1)
+def expansion_catalog():
+    return {code: row for code, row in expansion_classes().items() if "min_score" in row}
+
+
+def traffic_sign_labels():
+    return vnts_labels() | {code: row["name_vi"] for code, row in expansion_classes().items()}
+
+
+@lru_cache(maxsize=1)
+def get_expansion_detector():
+    labels = {code: row["name_vi"] for code, row in expansion_catalog().items()}
+    return YoloDetector(EXPANSION_WEIGHTS, labels)
+
+
+@lru_cache(maxsize=1)
+def get_photo_yolo_detector():
+    return YoloDetector(PHOTO_YOLO_WEIGHTS, {})
 
 
 @lru_cache(maxsize=2)
@@ -14,5 +50,4 @@ def get_detector(model_path: Path | None = None):
         from .predict import CheckpointDetector
 
         return CheckpointDetector(model_path)
-    classes = json.loads(Path(__file__).with_name("classes.json").read_text(encoding="utf-8"))
-    return YoloDetector(model_path, {row["yolo_name"]: row["name_vi"] for row in classes})
+    return YoloDetector(model_path, traffic_sign_labels())

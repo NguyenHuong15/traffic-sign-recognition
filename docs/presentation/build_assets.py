@@ -40,15 +40,11 @@ def sql_seed():
 
 def quiz():
     questions = json_file("docs/quiz/questions.json")
-    names = {"AI": "ai", "Backend": "backend", "Giao diện": "frontend", "Cơ sở dữ liệu": "database", "Tổng quan": "project"}
     sections = defaultdict(list)
     for number, item in enumerate(questions, 1):
         options = "\n".join(f"- {chr(65+index)}. {option}" for index, option in enumerate(item["options"]))
         sections[item["topic"]].append(f"### Câu {number}. {item['question']}\n\n{options}\n\n"
             f"**Đáp án {chr(65+item['answer'])}.** {item['why']}")
-    for speaker, rows in sections.items():
-        target = ROOT/"docs"/f"{names[speaker]}-quiz.md"
-        target.write_text(f"# {speaker} · Câu hỏi minigame\n\n" + "\n\n".join(rows) + "\n", encoding="utf-8")
     summary = "# Minigame Traffic AI\n\n[Mở bản chơi tương tác](index.html). Bấm chọn đáp án cho mỗi câu để xem giải thích.\n\n"
     summary += "\n\n".join(f"## {speaker}\n\n" + "\n\n".join(rows) for speaker, rows in sections.items())
     (ROOT/"docs/quiz/README.md").write_text(summary + "\n", encoding="utf-8")

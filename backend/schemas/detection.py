@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, computed_field
 
 ImageFormat = Literal["JPEG", "PNG", "WEBP"]
 Coordinate = Annotated[int, Field(ge=0)]
+DetectionBox = tuple[Coordinate, Coordinate, Coordinate, Coordinate]
 
 
 class ImageMetadata(BaseModel):
@@ -21,7 +22,7 @@ class Detection(BaseModel):
     code: str = Field(examples=["P.102"])
     name: str = Field(examples=["Cấm đi ngược chiều"])
     score: float = Field(ge=0, le=1, examples=[0.95])
-    box: tuple[Coordinate, Coordinate, Coordinate, Coordinate] = Field(
+    box: DetectionBox = Field(
         description="[trái, trên, phải, dưới] theo pixel trên ảnh gốc sau khi áp dụng hướng EXIF.",
         examples=[[160, 120, 480, 360]],
     )
@@ -45,6 +46,7 @@ class DetectionResponse(BaseModel):
     mode: Literal["mock", "model"]
     image: ImageMetadata
     detections: list[Detection]
+    unclassified: list[DetectionBox] = Field(default_factory=list)
     history_id: int | None = None
     annotated_image: str | None = None
 

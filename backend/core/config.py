@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     app_version: str = "1.0.0"
     detection_mode: Literal["mock", "model"] = "mock"
     model_path: Path | None = None
+    image_model_path: Path | None = None
     database_url: str = "sqlite:///var/traffic.db"
     jwt_secret: str = Field(default_factory=lambda: token_urlsafe(48), min_length=32)
     token_minutes: int = Field(default=120, gt=0)

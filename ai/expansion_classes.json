@@ -1,0 +1,17 @@
+[
+  {"class_id": 0, "code": "P.103a", "name_vi": "Cấm xe ô tô", "yolo_name": "P.103a", "source_code": "P.103a"},
+  {"class_id": 1, "code": "P.104", "name_vi": "Cấm xe máy", "yolo_name": "P.104", "source_code": "P.104"},
+  {"class_id": 2, "code": "P.111", "name_vi": "Nhóm biển cấm xe gắn máy hoặc xe ba bánh", "yolo_name": "P.111", "source_code": "P.111", "min_score": 0.65},
+  {"class_id": 3, "code": "P.117", "name_vi": "Hạn chế chiều cao", "yolo_name": "P.117", "source_code": "P.117*"},
+  {"class_id": 4, "code": "P.124c", "name_vi": "Cấm rẽ trái và quay đầu xe", "yolo_name": "P.124c", "source_code": "P.124c"},
+  {"class_id": 5, "code": "P.124d", "name_vi": "Cấm rẽ phải và quay đầu xe", "yolo_name": "P.124d", "source_code": "P.124d"},
+  {"class_id": 6, "code": "P.129", "name_vi": "Kiểm tra", "yolo_name": "P.129", "source_code": "P.129"},
+  {"class_id": 7, "code": "P.137", "name_vi": "Cấm rẽ trái, rẽ phải", "yolo_name": "P.137", "source_code": "P.137"},
+  {"class_id": 8, "code": "P.139", "name_vi": "Cấm đi thẳng, rẽ phải", "yolo_name": "P.139", "source_code": "P.139", "min_score": 0.65},
+  {"class_id": 9, "code": "R.303", "name_vi": "Nơi giao nhau chạy theo vòng xuyến", "yolo_name": "R.303", "source_code": "R.303"},
+  {"class_id": 10, "code": "W.203c", "name_vi": "Đường bị thu hẹp về phía phải", "yolo_name": "W.203c", "source_code": "W.203c"},
+  {"class_id": 11, "code": "W.205a", "name_vi": "Đường giao nhau", "yolo_name": "W.205a", "source_code": "W.205a"},
+  {"class_id": 12, "code": "W.205b", "name_vi": "Đường giao nhau", "yolo_name": "W.205b", "source_code": "W.205b", "min_score": 0.65},
+  {"class_id": 13, "code": "W.210", "name_vi": "Giao nhau với đường sắt có rào chắn", "yolo_name": "W.210", "source_code": "W.210"},
+  {"class_id": 14, "code": "W.225", "name_vi": "Trẻ em", "yolo_name": "W.225", "source_code": "W.225"}
+]

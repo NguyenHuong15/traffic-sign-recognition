@@ -408,5 +408,25 @@
       "images": 279,
       "missing_classes": []
     }
+  },
+  "annotation_refresh": {
+    "corrections": "ai/label_corrections.json",
+    "splits": {
+      "train": {
+        "updated_images": 80,
+        "added_boxes": 92,
+        "current_boxes": 4458
+      },
+      "val": {
+        "updated_images": 34,
+        "added_boxes": 44,
+        "current_boxes": 1472
+      },
+      "test": {
+        "updated_images": 11,
+        "added_boxes": 14,
+        "current_boxes": 744
+      }
+    }
   }
 }

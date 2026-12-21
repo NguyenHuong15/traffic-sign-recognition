@@ -5,7 +5,7 @@ const artwork = import.meta.glob("../../assets/signs/*.webp", {
 });
 
 export default function SignArtwork({ sign, detail = false }) {
-  const source = artwork[`../../assets/signs/${sign.yolo_name}.webp`];
+  const source = sign.image_url || artwork[`../../assets/signs/${sign.yolo_name}.webp`];
   return (
     <div className={detail ? "sign-artwork sign-artwork-detail" : "sign-artwork"}>
       {source ? (
