@@ -13,7 +13,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from .core.config import settings
 from .database import init_database
-from .routers import admin, auth, detection, health, history, signs
+from .routers import admin, auth, camera, detection, health, history, signs, video
 from .services.admin_service import bootstrap_admin
 from .schemas.detection import ErrorDetail, ErrorResponse
 from .services.file_service import upload_size_error
@@ -86,5 +86,5 @@ async def validation_error_handler(request: Request, error: RequestValidationErr
     return error_response(422, {"code": "invalid_request", "message": "Dữ liệu nhập thiếu hoặc sai định dạng."})
 
 
-for module in (health, detection, auth, signs, history, admin):
+for module in (health, detection, auth, signs, history, video, camera, admin):
     app.include_router(module.router)

@@ -1,0 +1,5 @@
+Vietnam Road Signs Dataset (VNTS) v8, Data Palpating Team, published on Kaggle by Mai Tam.
+Original file archive/images/3046.jpg. Displayed as a cropped homepage image.
+https://www.kaggle.com/datasets/maitam/vietnamese-traffic-signs/versions/8
+Creative Commons Attribution-ShareAlike 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
