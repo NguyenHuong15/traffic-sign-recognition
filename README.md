@@ -32,6 +32,6 @@ Video và camera dùng YOLO11m 31 lớp. Ảnh tĩnh dùng mô hình VNTS v2 cù
 
 - [Minh chứng kiểm thử](docs/verification.md) và [lịch sử thay đổi](CHANGELOG.md).
 - [API](docs/api-documentation.md), [kiến trúc](docs/system-architecture.md), [cơ sở dữ liệu](database/README.md) và [hướng dẫn người dùng](docs/user-guide.md).
-- [Báo cáo chung](docs/project-report.md), [kịch bản demo](docs/demo-script.md), [slide](docs/presentation/) và [minigame 20 câu](docs/quiz/).
+- [Báo cáo đồ án](docs/project-report.md).
 
 Dự án phục vụ học tập và demo. [Nguồn dữ liệu](ai/datasets/SOURCE.md)

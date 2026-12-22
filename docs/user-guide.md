@@ -6,4 +6,4 @@
 4. Vào **Danh mục biển báo** để tìm theo mã/tên hoặc chọn nhóm. Từ **Lịch sử**, xem chi tiết hoặc xóa lượt của mình. **Thống kê** đếm các phiên dùng mô hình thật.
 5. Mở **Hồ sơ** để thay tên hoặc đổi mật khẩu. Tài khoản Admin thấy thêm mục **Bảng quản trị**.
 
-Camera hoạt động trên localhost hoặc HTTPS. Các giới hạn upload được ghi tại từng màn hình. [Kịch bản demo](demo-script.md)
+Camera hoạt động trên localhost hoặc HTTPS. Các giới hạn upload được ghi tại từng màn hình.
