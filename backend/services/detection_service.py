@@ -167,7 +167,7 @@ def verify_photo_results(image: Image.Image, detections: list[Detection], thresh
 
 
 def detect_new_image_classes(image: Image.Image, threshold: float, image_model) -> list[Detection]:
-    from ai.inference import get_detector
+    from ai.inference import RefinedDetector, get_detector
     from ai.image_signs import has_incompatible_face
 
     try:
@@ -175,9 +175,18 @@ def detect_new_image_classes(image: Image.Image, threshold: float, image_model) 
             model = get_detector(settings.model_path)
         known = {normalize_code(code) for code in image_model.codes}
         detections = []
-        for item in model.detect(image, max(threshold, .65)):
+        for item in model.detect(image, max(threshold, .40)):
             code = normalize_code(item.code)
-            if code not in known and not has_incompatible_face(image, code, item.box):
+            if code in known:
+                if not isinstance(model, RefinedDetector):
+                    continue
+                from ai.refiner import evidence
+                vote = evidence(image, code, item.score, item.box)
+                if not vote or vote[0] != code or vote[1] < .8:
+                    continue
+            elif item.score < .65:
+                continue
+            if not has_incompatible_face(image, code, item.box):
                 detections.append(Detection(code=code, name=item.name, score=item.score, box=item.box))
         return detections
     except Exception:
@@ -189,6 +198,18 @@ def detect_with_model(image: Image.Image, threshold: float, *,
                       still_image: bool = False) -> list[Detection]:
     if still_image:
         from ai.sign_charts import detect_chart
+        from ai.photo_signs import PHOTO_SIGN_NAMES, match_illustration
+        from ai.image_signs import STOP_CODE, STOP_NAME
+        from ai.inference import traffic_sign_labels
+
+        illustration = match_illustration(image)
+        if illustration is not None:
+            code, score = illustration
+            names = {**traffic_sign_labels(), **PHOTO_SIGN_NAMES, STOP_CODE: STOP_NAME}
+            if code in names:
+                if score < threshold:
+                    return []
+                return [Detection(code=code, name=names[code], score=score, box=(0, 0, *image.size))]
 
         try:
             chart = detect_chart(image)

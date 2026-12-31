@@ -223,11 +223,13 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Traffic AI datasets and runtime
+.runtime/
 .venv/
 /models/
 ai/raw/
 ai/datasets/labels/*.cache
 ai/runs/
+runs/
 ai/models/
 ai/datasets/images/
 ai/datasets/labels/

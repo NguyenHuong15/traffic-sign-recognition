@@ -1,0 +1,71 @@
+{
+  "source": "maitam/vietnamese-traffic-signs v8 (full 52 classes)",
+  "initial_checkpoint": "ai/weights/best.pt (YOLO11m 52 classes)",
+  "checkpoint": "ai/runs/vnts-52-yolo11m/weights/best.pt",
+  "onnx": "ai/weights/vnts-52-yolo11m.onnx",
+  "sha256": "04f72e638e8298ac189cab81bce3ccdd7514c10a606391695b28b65bb8e0505b",
+  "training": {
+    "train_images": 2974,
+    "train_original_images": 2228,
+    "train_closeup_crops": 746,
+    "validation_images": 638,
+    "test_images": 323,
+    "classes": 52,
+    "epochs": 3,
+    "imgsz": 512,
+    "batch": 8,
+    "freeze": 10,
+    "lr0": 0.0003,
+    "device": "NVIDIA Quadro P620 (4GB VRAM, CUDA 12.4)",
+    "val_map50": 0.903,
+    "val_map50_95": 0.7045
+  },
+  "pytorch_val_and_test_52_classes": {
+    "baseline_best_pt": {
+      "val": {
+        "P": 0.9389403872467333,
+        "R": 0.88680422926663,
+        "mAP50": 0.9371282806160387,
+        "mAP50_95": 0.6596790608821742
+      },
+      "test": {
+        "P": 0.886174216580836,
+        "R": 0.9066162651384294,
+        "mAP50": 0.9609672702557103,
+        "mAP50_95": 0.7264272911243299
+      }
+    },
+    "finetuned_vnts52_pt": {
+      "test": {
+        "P": 0.9003771564493914,
+        "R": 0.8518936095149751,
+        "mAP50": 0.9335327168472194,
+        "mAP50_95": 0.7684935905813136
+      }
+    }
+  },
+  "onnx_video_and_camera_test_52_classes": {
+    "before_vnts31": {
+      "model": "vnts-31-yolo11m.onnx",
+      "images": 323,
+      "ground_truth": 688,
+      "true_positives": 531,
+      "false_positives": 79,
+      "precision": 0.8704918032786885,
+      "recall": 0.7718023255813954,
+      "p50_ms": 229.23,
+      "f1": 0.8182
+    },
+    "after_vnts52": {
+      "model": "vnts-52-yolo11m.onnx",
+      "images": 323,
+      "ground_truth": 688,
+      "true_positives": 624,
+      "false_positives": 86,
+      "precision": 0.8788732394366198,
+      "recall": 0.9069767441860465,
+      "p50_ms": 304.25,
+      "f1": 0.8927
+    }
+  }
+}

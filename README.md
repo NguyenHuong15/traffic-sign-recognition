@@ -6,12 +6,14 @@ Website nhận diện biển báo Việt Nam từ ảnh, video và camera. Ngư�
 
 ## Chạy website
 
+Trên Windows có thể dùng `.\run-backend.ps1` sau khi cài thư viện. Script ưu tiên Python trong `.venv`, dùng cổng 8000 hoặc đọc cổng API cục bộ đã cấu hình trong `frontend/.env` qua `TRAFFIC_BACKEND`. Giao diện vẫn mở ở cổng 5173. [Báo cáo đánh giá bộ phân loại bổ trợ](docs/danh-gia-nhan-dien.pdf).
+
 Cần Python 3.11 trở lên và Node.js 22 hoặc 24. Từ thư mục dự án, chạy backend trong PowerShell.
 
 ```powershell
 python -m pip install -r backend/requirements.txt -r requirements.txt
 $env:BACKEND_DETECTION_MODE = 'model'
-$env:BACKEND_MODEL_PATH = 'ai/weights/vnts-31-yolo11m.onnx'
+$env:BACKEND_MODEL_PATH = 'ai/weights/vnts-52-yolo11m.onnx'
 $env:BACKEND_IMAGE_MODEL_PATH = 'ai/weights/vnts-v2.onnx'
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --ws-max-size 1048576
 ```

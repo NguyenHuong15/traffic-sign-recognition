@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: traffic-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: BACKEND_DETECTION_MODE
+        value: model
+      # Render Free tier has 512 MB RAM: vnts-v2.onnx (~12 MB) runs safely within 512 MB.
+      # If you upgrade to Standard (2 GB RAM), switch BACKEND_MODEL_PATH to ai/weights/vnts-52-yolo11m.onnx.
+      - key: BACKEND_MODEL_PATH
+        value: ai/weights/vnts-v2.onnx
+      - key: BACKEND_IMAGE_MODEL_PATH
+        value: ai/weights/vnts-v2.onnx
+      - key: BACKEND_JWT_SECRET
+        generateValue: true
+      - key: BACKEND_DATABASE_URL
+        value: sqlite:///var/traffic.db

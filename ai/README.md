@@ -1,5 +1,20 @@
 # Khối AI
 
+## Bộ phân loại bổ trợ cho YOLO11m
+
+Bản web nạp `weights/vnts-crops.npz` và `weights/vnts-crops.json` cùng `vnts-31-yolo11m.onnx`. Hồi quy logistic đa lớp dùng hướng cạnh, màu và độ sáng trên vùng do YOLO đề xuất. Nếu hai mô hình cùng nhãn và xác suất của bộ phân loại đạt ngưỡng, hệ thống kết hợp hai điểm bằng trung bình nhân có trọng số. Nếu khác nhãn, hệ thống hạ điểm theo mức bất định của YOLO. Tám lớp ngoài bộ 23 lớp giữ nguyên điểm. Ảnh tĩnh chỉ bổ sung khung thuộc 23 lớp khi hai mô hình đồng ý, điểm sau kết hợp từ 0,40 và bộ phân loại đạt 0,80. Ảnh minh họa độc lập được so khớp toàn ảnh với mẫu trong danh mục.
+
+Tái lập từ thư mục gốc sau khi cài thư viện backend, NumPy, scikit-learn và threadpoolctl. Dùng đúng `datasets/split_manifest.csv` và bản sửa nhãn đi kèm. Không chạy lại bước chia tập trước các lệnh này.
+
+```powershell
+python -m ai.download_dataset
+python -m ai.cache_proposals
+python -m ai.train_refiner
+python -m ai.evaluate_refiner
+```
+
+Lệnh đầu tiên xác minh SHA-256 của VNTS v8. Các lệnh tiếp theo lưu đề xuất YOLO vào `var/refiner`, huấn luyện trên Train rồi chọn hệ số bằng F1 Validation với mức giảm Precision tối đa một điểm phần trăm trên Validation. Lưu lại cặp tệp trọng số trước khi huấn luyện lại vì các lệnh ghi vào thư mục `weights`. [Số liệu và các cấu hình đã thử](results/refiner.json) · [Báo cáo](../docs/danh-gia-nhan-dien.pdf).
+
 [VNTS v8](https://www.kaggle.com/datasets/maitam/vietnamese-traffic-signs/versions/8) được chuẩn hóa bằng bốn script trong thư mục này. Tập Train có 1.948 ảnh, Validation 559 và Test 279. Giấy phép dẫn xuất là CC BY-SA 4.0. [Nguồn và thay đổi](datasets/SOURCE.md) · [Bảng theo lớp](datasets/class_statistics.csv)
 
 ```powershell

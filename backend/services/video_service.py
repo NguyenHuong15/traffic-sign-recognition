@@ -159,9 +159,13 @@ def render_video(job):
 
 
 def write_frames(capture, pipe, job, width, height, fps, total, max_frames):
+    from collections import deque
+
     collector = SessionSigns()
     frame_count, detections = 0, []
+    recent_codes: deque[set[str]] = deque(maxlen=2)
     interval = max(1, round(fps / 5))
+    strong_floor = max(job.threshold + 0.25, 0.55)
     while True:
         ok, frame = capture.read()
         if not ok:
@@ -171,7 +175,16 @@ def write_frames(capture, pipe, job, width, height, fps, total, max_frames):
         frame = cv2.resize(frame, (width, height), interpolation=cv2.INTER_AREA)
         if frame_count % interval == 0:
             with Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)) as pixels:
-                detections = detect_pixels(pixels, job.threshold)
+                raw_detections = detect_pixels(pixels, job.threshold)
+            if settings.detection_mode == "model" and (total == 0 or total >= interval * 2):
+                confirmed = [
+                    item for item in raw_detections
+                    if item.score >= strong_floor or any(item.code in prev for prev in recent_codes)
+                ]
+                recent_codes.append({item.code for item in raw_detections})
+                detections = confirmed
+            else:
+                detections = raw_detections
             collector.add(detections)
             if total:
                 with guard:

@@ -37,6 +37,41 @@ PHOTO_SIGN_NAMES = {
 PAIRED_VEHICLE_SIGN_NAME = "Biển ghép cấm xe ba bánh"
 REFERENCE_DIR = Path(__file__).with_name("sign_faces")
 CATALOG_ART = Path(__file__).resolve().parents[1] / "frontend/src/assets/signs"
+
+
+def _artwork_pixels(image):
+    # Compare the entire illustration, including the border and printed digits.
+    with image.resize((64, 64), Image.Resampling.BILINEAR) as small:
+        return np.asarray(small, dtype=np.float32) / 255
+
+
+@lru_cache(maxsize=1)
+def artwork_references():
+    from app import prepare_image
+
+    examples = []
+    for path in sorted(CATALOG_ART.iterdir()):
+        if path.suffix in {".webp", ".png", ".jpeg"}:
+            with Image.open(path) as original, prepare_image(original) as rgb:
+                examples.append((path.stem, _artwork_pixels(rgb)))
+    return examples
+
+
+def match_illustration(image):
+    """Handle a standalone catalog illustration or a resized/recompressed copy."""
+    if min(image.size) < 32 or not CATALOG_ART.is_dir():
+        return None
+    query = _artwork_pixels(image)
+    distances = sorted((float(np.mean(np.abs(query - reference))), code)
+                       for code, reference in artwork_references())
+    if len(distances) < 2:
+        return None
+    best, code = distances[0]
+    if best > .035 or distances[1][0] - best < .006:
+        return None
+    return code, 1 - best
+
+
 SPEEDS = (40, 50, 60, 80)
 READABLE_SPEEDS = tuple(range(10, 100, 10))
 FACE_SIZE = 64

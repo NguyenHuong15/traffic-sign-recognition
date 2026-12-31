@@ -1,5 +1,7 @@
 Hình minh họa biển báo · Traffic AI
 
+Các hình bổ sung lấy từ QCVN 41:2024/BGTVT. Nhóm I dùng I.414a (trang 134) và nhóm P.111 dùng P.111b (trang 84) làm ví dụ. W.205b nằm ở trang 100. P.110a, P.112, P.117, P.124c, P.128, P.139, R.122 và W.240 dùng bộ hình tham chiếu của dự án từ cùng quy chuẩn.
+
 Các biển trong danh mục khai thác hình từ Phụ lục B, C, D và E của QCVN 41:2024/BGTVT, Bộ Giao thông vận tải. Hình I.407a được tách từ nhóm I.407. Biển W.207 dùng hình W.207a làm đại diện cho nhóm.
 https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/11/51-bgtvt-kem.pdf
 https://vanban.chinhphu.vn/?docid=211908&pageid=27160
