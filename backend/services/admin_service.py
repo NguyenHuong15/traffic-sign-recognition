@@ -9,13 +9,14 @@ from ..database import SessionLocal
 from ..models import User
 
 
-def _render_default(value: str, fallback: str) -> str:
-    return value or (fallback if os.getenv("RENDER") == "true" else "")
+def _demo_default(value: str, fallback: str) -> str:
+    on_cloud = bool(os.getenv("RENDER") or os.getenv("RENDER_SERVICE_ID") or os.getenv("RENDER_EXTERNAL_URL"))
+    return value or (fallback if (on_cloud or settings.detection_mode == "model") else "")
 
 
 def bootstrap_admin():
-    admin_email = _render_default(settings.admin_email, "admin@traffic-ai.example.com")
-    admin_password = _render_default(settings.admin_password, "admin123")
+    admin_email = _demo_default(settings.admin_email, "admin@traffic-ai.example.com")
+    admin_password = _demo_default(settings.admin_password, "admin123")
     if not admin_email and not admin_password:
         return
     email = TypeAdapter(EmailStr).validate_python(admin_email).casefold()
@@ -30,8 +31,8 @@ def bootstrap_admin():
 
 
 def bootstrap_default_user():
-    user_email = _render_default(settings.user_email, "izgmh156@gmail.com")
-    user_password = _render_default(settings.user_password, "mhun1506")
+    user_email = _demo_default(settings.user_email, "izgmh156@gmail.com")
+    user_password = _demo_default(settings.user_password, "mhun1506")
     user_name = settings.user_name or "Mỹ Hương"
     if not user_email and not user_password:
         return

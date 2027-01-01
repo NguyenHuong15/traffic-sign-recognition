@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="BACKEND_", env_file=".env", extra="ignore")
 
     app_name: str = "Traffic AI API"
-    app_version: str = "1.0.0"
+    app_version: str = "1.0.2"
     detection_mode: Literal["mock", "model"] = "mock"
     model_path: Path | None = None
     image_model_path: Path | None = None
