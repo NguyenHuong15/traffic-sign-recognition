@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     token_minutes: int = Field(default=120, gt=0)
     admin_email: str = ""
     admin_password: str = ""
+    user_email: str = ""
+    user_password: str = ""
+    user_name: str = "Người dùng"
     data_dir: Path = Path("var")
     max_video_bytes: int = Field(default=80 * 1024**2, gt=0)
     max_video_seconds: int = Field(default=120, gt=0)

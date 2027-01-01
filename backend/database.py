@@ -13,7 +13,12 @@ from .models import Base, Category, TrafficSign
 
 
 ROOT = Path(__file__).resolve().parents[1]
-url = make_url(settings.database_url)
+raw_url = settings.database_url
+if raw_url.startswith("postgres://"):
+    raw_url = "postgresql+psycopg://" + raw_url[len("postgres://"):]
+elif raw_url.startswith("postgresql://"):
+    raw_url = "postgresql+psycopg://" + raw_url[len("postgresql://"):]
+url = make_url(raw_url)
 if url.get_backend_name() == "sqlite" and url.database not in (None, "", ":memory:"):
     Path(url.database).parent.mkdir(parents=True, exist_ok=True)
 engine = create_engine(url, pool_pre_ping=True)

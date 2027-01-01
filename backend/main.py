@@ -16,7 +16,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from .core.config import settings
 from .database import init_database
 from .routers import admin, auth, camera, detection, health, history, signs, video
-from .services.admin_service import bootstrap_admin
+from .services.admin_service import bootstrap_admin, bootstrap_default_user
 from .schemas.detection import ErrorDetail, ErrorResponse
 from .services.file_service import upload_size_error
 
@@ -57,6 +57,7 @@ class UploadLimitResponse:
 async def lifespan(app):
     init_database()
     bootstrap_admin()
+    bootstrap_default_user()
     yield
 
 

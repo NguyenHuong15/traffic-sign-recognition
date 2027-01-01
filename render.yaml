@@ -18,3 +18,14 @@ services:
         generateValue: true
       - key: BACKEND_DATABASE_URL
         value: sqlite:///var/traffic.db
+      # Set these in Render Dashboard -> Environment so both accounts are auto-created after every 15-min Free sleep:
+      - key: BACKEND_ADMIN_EMAIL
+        sync: false
+      - key: BACKEND_ADMIN_PASSWORD
+        sync: false
+      - key: BACKEND_USER_EMAIL
+        sync: false
+      - key: BACKEND_USER_PASSWORD
+        sync: false
+      - key: BACKEND_USER_NAME
+        value: Mỹ Hương
